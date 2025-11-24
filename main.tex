@@ -1,0 +1,141 @@
+\documentclass[epigraph,print,pdftex,forciaco,showcrop]{thesis}
+
+%--------------------%
+% Thesis information %
+%--------------------%
+
+\title{Time consistent risk measures for long-term life insurances and pension products}
+\author{Adrien Lebègue}
+\committee{Pierre Devolder (UCL, Promoteur)\\
+  Michel Denuit (UCL, Président)\\
+  Pierre Ars (UCL, Secrétaire)\\
+  Marcus Christiansen (Heriot-Watt University, UK)\\
+  Steven Vanduffel (Vrije Universiteit Brussel)
+}
+\date{22 août 2016 à 16 heures}
+
+%-----------------------%
+% Miscellaneous Package %
+%-----------------------%
+
+\usepackage{misc}
+
+\begin{document}
+
+\mbox{}
+\thispagestyle{empty}
+
+\frontmatter%
+
+%-----------%
+% Titlepage %
+%-----------%
+
+\def\dir{frontbackmatter}
+\input{\dir/titlepage.tex}
+
+%------------------%
+% Acknowledgements %
+%------------------%
+
+\def\dir{frontbackmatter}
+\input{\dir/acknowledgements.tex}
+
+%----------%
+% Foreword %
+%----------%
+
+\def\dir{frontbackmatter}
+\input{\dir/foreword.tex}
+
+%--------------%
+% Brief survey %
+%--------------%
+
+\def\dir{frontbackmatter}
+\input{\dir/brief_survey.tex}
+
+%-------------------%
+% Table of contents %
+%-------------------%
+
+\tableofcontents%
+\markboth{Contents}{Contents}
+
+\mainmatter%
+
+%-----------------%
+% Static approach %
+%-----------------%
+% Paper 1
+
+\def\dir{chapters/static_approach}
+\input{\dir/static_approach.tex}
+
+%--------------------------------------------------%
+% Iterated VaR or CTE measures: a false good idea? %
+%--------------------------------------------------%
+% Paper 2
+
+\def\dir{chapters/iterated_measures}
+\input{\dir/iterated_measures.tex}
+
+%------------------------------------------%
+% Composition of conditional risk measures %
+%------------------------------------------%
+% Paper 3
+
+\def\dir{chapters/composition}
+\input{\dir/composition.tex}
+
+%-----------------------------%
+% Conclusion and perspectives %
+%-----------------------------%
+
+\def\dir{chapters/conclusion}
+\input{\dir/conclusion.tex}
+
+%------------%
+% References %
+%------------%
+
+\cleardoublepage%
+\phantomsection%
+\addcontentsline{toc}{chapter}{Bibliography}
+\def\bibfile{bibliography}
+\markboth{Bibliography}{Bibliography}
+\bibliography{bibliography}
+
+%------------%
+% Appendices %
+%------------%
+
+\appendix
+
+\def\dir{chapters/static_approach}
+\input{\dir/appendix.tex}
+
+\def\dir{chapters/iterated_measures}
+\input{\dir/appendix.tex}
+
+\def\dir{chapters/composition}
+\input{\dir/appendix.tex}
+
+\backmatter%
+
+%-------%
+% Index %
+%-------%
+
+\def\dir{frontbackmatter}
+\input{\dir/index.tex}
+
+%----------%
+% Colophon %
+%----------%
+
+\pagebreak
+\def\dir{frontbackmatter}
+\input{\dir/colophon.tex}
+
+\end{document}

@@ -1,0 +1,156 @@
+% Created by tikzDevice version 0.10.1 on 2016-04-17 18:50:29
+% !TEX encoding = UTF-8 Unicode
+\begin{tikzpicture}[x=1pt,y=1pt]
+\definecolor{fillColor}{RGB}{255,255,255}
+\path[use as bounding box,fill=fillColor,fill opacity=0.00] (0,0) rectangle (202.36,144.54);
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (202.36,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 48.00) --
+	(202.36, 48.00) --
+	(202.36,144.54) --
+	( 48.00,144.54) --
+	( 48.00, 48.00);
+\end{scope}
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (202.36,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (125.18,  2.40) {$T$};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (  9.60, 96.27) {Survival probabilities};
+\end{scope}
+\begin{scope}
+\path[clip] ( 48.00, 48.00) rectangle (202.36,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.8pt,line join=round,line cap=round] ( 53.72,140.41) --
+	( 56.97,139.84) --
+	( 60.21,139.23) --
+	( 63.46,138.59) --
+	( 66.71,137.92) --
+	( 69.96,137.22) --
+	( 73.21,136.48) --
+	( 76.45,135.71) --
+	( 79.70,134.89) --
+	( 82.95,134.04) --
+	( 86.20,133.14) --
+	( 89.45,132.20) --
+	( 92.70,131.21) --
+	( 95.94,130.17) --
+	( 99.19,129.08) --
+	(102.44,127.94) --
+	(105.69,126.74) --
+	(108.94,125.48) --
+	(112.19,124.16) --
+	(115.43,122.78) --
+	(118.68,121.33) --
+	(121.93,119.81) --
+	(125.18,118.21) --
+	(128.43,116.54) --
+	(131.67,114.79) --
+	(134.92,112.96) --
+	(138.17,111.03) --
+	(141.42,109.02) --
+	(144.67,106.91) --
+	(147.92,104.70) --
+	(151.16,102.39) --
+	(154.41, 99.97) --
+	(157.66, 97.44) --
+	(160.91, 94.79) --
+	(164.16, 92.02) --
+	(167.41, 89.13) --
+	(170.65, 86.10) --
+	(173.90, 82.94) --
+	(177.15, 79.64) --
+	(180.40, 76.19) --
+	(183.65, 72.59) --
+	(186.89, 68.83) --
+	(190.14, 64.91) --
+	(193.39, 60.83) --
+	(196.64, 56.57);
+
+\path[draw=drawColor,line width= 0.8pt,dash pattern=on 4pt off 4pt ,line join=round,line cap=round] ( 53.72,140.42) --
+	( 56.97,139.84) --
+	( 60.21,139.24) --
+	( 63.46,138.61) --
+	( 66.71,137.95) --
+	( 69.96,137.26) --
+	( 73.21,136.54) --
+	( 76.45,135.78) --
+	( 79.70,134.99) --
+	( 82.95,134.16) --
+	( 86.20,133.29) --
+	( 89.45,132.38) --
+	( 92.70,131.42) --
+	( 95.94,130.42) --
+	( 99.19,129.37) --
+	(102.44,128.28) --
+	(105.69,127.13) --
+	(108.94,125.93) --
+	(112.19,124.67) --
+	(115.43,123.35) --
+	(118.68,121.97) --
+	(121.93,120.52) --
+	(125.18,119.01) --
+	(128.43,117.42) --
+	(131.67,115.76) --
+	(134.92,114.02) --
+	(138.17,112.21) --
+	(141.42,110.30) --
+	(144.67,108.31) --
+	(147.92,106.23) --
+	(151.16,104.06) --
+	(154.41,101.78) --
+	(157.66, 99.40) --
+	(160.91, 96.91) --
+	(164.16, 94.31) --
+	(167.41, 91.59) --
+	(170.65, 88.76) --
+	(173.90, 85.79) --
+	(177.15, 82.70) --
+	(180.40, 79.47) --
+	(183.65, 76.10) --
+	(186.89, 72.59) --
+	(190.14, 68.92) --
+	(193.39, 65.10) --
+	(196.64, 61.13);
+\end{scope}
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (202.36,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 53.72, 48.00) -- (196.64, 48.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 53.72, 48.00) -- ( 53.72, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 99.19, 48.00) -- ( 99.19, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (147.92, 48.00) -- (147.92, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (196.64, 48.00) -- (196.64, 42.00);
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 53.72, 26.40) {1};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 99.19, 26.40) {15};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (147.92, 26.40) {30};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (196.64, 26.40) {45};
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 51.58) -- ( 48.00,140.96);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 51.58) -- ( 42.00, 51.58);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 96.27) -- ( 42.00, 96.27);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00,140.96) -- ( 42.00,140.96);
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60, 51.58) {0.9};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60, 96.27) {0.95};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60,140.96) {1};
+\end{scope}
+\end{tikzpicture}

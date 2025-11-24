@@ -1,0 +1,246 @@
+% Created by tikzDevice version 0.10.1 on 2016-06-17 15:14:20
+% !TEX encoding = UTF-8 Unicode
+\begin{tikzpicture}[x=1pt,y=1pt]
+\definecolor{fillColor}{RGB}{255,255,255}
+\path[use as bounding box,fill=fillColor,fill opacity=0.00] (0,0) rectangle (341.43,144.54);
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 48.00) --
+	(341.43, 48.00) --
+	(341.43,144.54) --
+	( 48.00,144.54) --
+	( 48.00, 48.00);
+\end{scope}
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (194.72,  2.40) {$T$};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (  9.60, 96.27) {$\hat{\theta}$};
+\end{scope}
+\begin{scope}
+\path[clip] ( 48.00, 48.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.8pt,dash pattern=on 4pt off 4pt ,line join=round,line cap=round] ( 58.87, 51.58) --
+	( 65.04, 51.58) --
+	( 71.22, 51.58) --
+	( 77.39, 51.58) --
+	( 83.57, 51.58) --
+	( 89.74, 51.58) --
+	( 95.92, 51.58) --
+	(102.09, 51.58) --
+	(108.27, 51.58) --
+	(114.44, 51.58) --
+	(120.62, 51.58) --
+	(126.79, 51.58) --
+	(132.97, 51.58) --
+	(139.14, 51.58) --
+	(145.32, 51.58) --
+	(151.49, 51.58) --
+	(157.67, 51.58) --
+	(163.84, 51.58) --
+	(170.02, 51.58) --
+	(176.19, 51.58) --
+	(182.37, 51.58) --
+	(188.54, 51.58) --
+	(194.72, 51.58) --
+	(200.89, 51.58) --
+	(207.07, 51.58) --
+	(213.24, 51.58) --
+	(219.42, 51.58) --
+	(225.59, 51.58) --
+	(231.77, 51.58) --
+	(237.94, 51.58) --
+	(244.12, 51.78) --
+	(250.29, 57.09) --
+	(256.47, 62.13) --
+	(262.64, 66.92) --
+	(268.82, 71.49) --
+	(274.99, 75.84) --
+	(281.17, 80.00) --
+	(287.34, 83.98) --
+	(293.52, 87.79) --
+	(299.69, 91.45) --
+	(305.87, 94.95) --
+	(312.04, 98.32) --
+	(318.22,101.55) --
+	(324.39,104.67) --
+	(330.57,107.66);
+
+\path[draw=drawColor,line width= 0.8pt,line join=round,line cap=round] ( 58.87, 51.58) --
+	( 65.04, 51.58) --
+	( 71.22, 51.58) --
+	( 77.39, 51.58) --
+	( 83.57, 51.58) --
+	( 89.74, 51.58) --
+	( 95.92, 51.58) --
+	(102.09, 51.58) --
+	(108.27, 51.58) --
+	(114.44, 51.58) --
+	(120.62, 51.58) --
+	(126.79, 51.58) --
+	(132.97, 51.58) --
+	(139.14, 51.58) --
+	(145.32, 51.58) --
+	(151.49, 51.58) --
+	(157.67, 51.58) --
+	(163.84, 51.58) --
+	(170.02, 51.58) --
+	(176.19, 51.58) --
+	(182.37, 51.58) --
+	(188.54, 51.58) --
+	(194.72, 51.58) --
+	(200.89, 51.58) --
+	(207.07, 51.58) --
+	(213.24, 51.58) --
+	(219.42, 51.58) --
+	(225.59, 51.58) --
+	(231.77, 51.58) --
+	(237.94, 51.58) --
+	(244.12, 51.58) --
+	(250.29, 51.58) --
+	(256.47, 51.58) --
+	(262.64, 51.58) --
+	(268.82, 51.58) --
+	(274.99, 51.58) --
+	(281.17, 51.58) --
+	(287.34, 51.58) --
+	(293.52, 51.58) --
+	(299.69, 51.58) --
+	(305.87, 51.58) --
+	(312.04, 51.58) --
+	(318.22, 51.58) --
+	(324.39, 51.58) --
+	(330.57, 51.58);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 58.87, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 65.04, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 71.22, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 77.39, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 83.57, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 89.74, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 95.92, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (102.09, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (108.27, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (114.44, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (120.62, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (126.79, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (132.97, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (139.14, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (145.32, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (151.49, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (157.67, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (163.84, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (170.02, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (176.19, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (182.37, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (188.54, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (194.72, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (200.89, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (207.07, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (213.24, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (219.42, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (225.59, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (231.77, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (237.94, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (244.12, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (250.29, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (256.47, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (262.64, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (268.82, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (274.99, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (281.17, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (287.34, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (293.52, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (299.69, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (305.87, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (312.04, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (318.22, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (324.39, 51.58) circle (  2.25);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (330.57, 51.58) circle (  2.25);
+\end{scope}
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 58.87, 48.00) -- (330.57, 48.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 58.87, 48.00) -- ( 58.87, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (145.32, 48.00) -- (145.32, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (237.94, 48.00) -- (237.94, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (330.57, 48.00) -- (330.57, 42.00);
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 58.87, 26.40) {1};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (145.32, 26.40) {15};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (237.94, 26.40) {30};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (330.57, 26.40) {45};
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 51.58) -- ( 48.00,140.96);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 51.58) -- ( 42.00, 51.58);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 96.27) -- ( 42.00, 96.27);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00,140.96) -- ( 42.00,140.96);
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60, 51.58) {0};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60, 96.27) {0.5};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60,140.96) {1};
+\end{scope}
+\end{tikzpicture}

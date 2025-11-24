@@ -1,0 +1,69 @@
+% !TEX root = ../../main.tex
+\chapter{Appendix of Chapter~\ref{chap:composition}}
+\label{app:composition}
+%------------------------------------------------------------------------------%
+
+\section{Proof of Proposition~\ref{prop:iterated_capital}}
+\label{chap:composition:appendix}
+%------------------------------------------------------------------------------%
+
+The demonstration is similar to the proof of Proposition~\ref{prop:ivar_life_cycle_zcb} and requires Lemma~\ref{lem:conditional_expectation}.
+
+We only consider the case of the IVaR measure and we start the proof with $t = T-1$. We find that
+\begin{align*}
+    \IVaR_{T-1}^{\balpha} (N_T) &= \VaR_{T-1}^{\alpha_1} (A_T - L_T) \\
+    &= \VaR_{T-1}^{\alpha_1} (A_T) + L_T P(T-1,T)~,
+\end{align*}
+by cash invariance. Let $V \in \textnormal{L}_{T-1}^1$. We compute that, by equation~\eqref{eq:assets},
+\begin{align*}
+    & \mathbb{P} \left[ \left. A_T P(T-1,T) \leq V \right\vert \mathscr{F}_{T-1} \right]\\
+    & \qquad = \mathbb{P} \left[ \left. A_{T-1} \frac{A_T}{A_{T-1}} P(T-1,T) \leq V \right\vert \mathscr{F}_{T-1} \right]\\
+    & \qquad = \mathbb{P} \left[ A_{T-1} \exp \left[\theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} \right. \right. \\
+    & \qquad \quad \left. \left. \left. \vphantom{\frac{\theta^2 \sigma^2}{2}} + \theta \sigma \left(W_{T} - W_{T-1}\right)\right] P(T-1,T) \leq V \right\vert \mathscr{F}_{T-1} \right]\\
+    & \qquad = \mathbb{P} \left[ Z \leq \frac{1}{\theta \sigma} \left[\ln V - \ln A_{T-1} - \ln P(T-1,T) \right. \right. \\
+    & \qquad \quad \left. \left. \left. - \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} \right) \right] \right\vert \mathscr{F}_{T-1} \right]~,
+\end{align*}
+with $Z$ a standard normal r.v.\@ independent of $\mathscr{F}_{T-1}$ and the r.v.\@ $V$ must satisfy the condition $V > 0$. According to Lemma~\ref{lem:conditional_expectation} with $X = Z$,
+\begin{align*}
+    Y = \frac{1}{\theta \sigma} \left[\ln V - \ln A_{T-1} - \ln P(T-1,T) - \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} \right) \right]~,
+\end{align*}
+and
+\[
+    h(x,y) = \chi_{\{x\leq y\}}~,
+\]
+for $x,y \in \mathbb{R}$, where $\chi$ stands for the indicator function, we find that
+\begin{multline*}
+    \mathbb{P} \left[ \left. A_T P(T-1,T) \leq V \right\vert \mathscr{F}_{T-1} \right]\\
+    = \Phi \left(\frac{1}{\theta \sigma} \left[\ln V - \ln A_{T-1} - \ln P(T-1,T) - \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} \right) \right]\right)~.
+\end{multline*}
+Due to the continuous and strictly increasing properties of the cumulative distribution function $\Phi$, it is invertible and
+\begin{align*}
+    \mathbb{P} \left[ \left. A_T P(T-1,T) \leq V \right\vert \mathscr{F}_{T-1} \right] > 1 - \alpha_1~,
+\end{align*}
+is equivalent to
+\begin{multline*}
+    \frac{1}{\theta \sigma} \left[\ln V - \ln A_{T-1} - \ln P(T-1,T) - \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} \right) \right] \\
+    > \Phi^{-1}(1 - \alpha_1)~.
+\end{multline*}
+We find that $V \in \textnormal{L}_{T-1}^1$ must also satisfy
+\begin{align*}
+    V > P(T-1,T) A_{T-1} \exp \left[ \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} + \theta \sigma \Phi^{-1}(1 - \alpha_1)\right]~,
+\end{align*}
+and the case $t = T-1$ follows.
+
+We assume now that the result is true for $t \in \mathbb{T}$, $t \neq 0 $ and we show that it is also true for $t-1$. We have that, by equation~\eqref{eq:ivar},
+\begin{align*}
+    \IVaR_{t-1}^{\balpha} (N_T) & = \VaR_{t-1}^{\alpha_{T-t+1}} \left( - \IVaR_{t}^{\balpha} (N_T) \frac{1}{P(t,T)} \right)\\
+    & = \VaR_{t-1}^{\alpha_{T-t+1}} \left( A_{t} \exp \left[ \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2\sigma^2}{2} \right) (T-t) \vphantom{\sum_{i = 1}^{T-t}} \right. \right. \\
+    & \quad \left. \left. + \theta \sigma  \sum_{i = 1}^{T-t} \Phi^{-1} \left( 1 - \alpha_i \right) \right]\right) + L_T P(t-1,T)~.
+\end{align*}
+Let $V \in \textnormal{L}_{t-1}^1$. We then find that,
+\begin{align*}
+    & \mathbb{P} \left[ A_t \exp \left[ \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2\sigma^2}{2} \right) (T-t) \vphantom{\sum_{i = 1}^{T-t}} \right. \right.\\
+    & \left. \left. \left. + \theta \sigma  \sum_{i = 1}^{T-t} \Phi^{-1} \left( 1 - \alpha_i \right) \right] P(t-1,T) \leq V \right\vert \mathscr{F}_{t-1} \right]\\
+    & = \mathbb{P} \left[ \vphantom{\sum_{i = 1}^{T-t}} Z \leq \frac{1}{\theta \sigma} \left[\ln V - \ln A_{t-1} - \ln P(t-1,T) \right. \right. \\
+    & \quad - \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2} \right) (T - (t - 1 )) - \left. \left. \left. \theta \sigma  \sum_{i = 1}^{T-t} \Phi^{-1} \left( 1 - \alpha_i \right) \right] \right\vert \mathscr{F}_{t-1} \right]~,
+\end{align*}
+where again $Z$ is a standard normal r.v.\@ independent of $\mathscr{F}_{t-1}$ and the r.v.\@ $V \in \textnormal{L}_{t-1}^1$ must satisfy the condition $V > 0$. According to Lemma~\ref{lem:conditional_expectation} and the properties of the cumulative distribution function $\Phi$, the first result follows from the same reasoning as the first part of the proof.
+
+The second part of the result follows from a same reasoning adapted to the TVaR measure.

@@ -1,0 +1,1058 @@
+% !TEX root = ../../main.tex
+\chapter{Iterated VaR or CTE measures: a false good idea?}
+\label{chap:iterated_measures}
+%##############################################################################%
+
+In this chapter we consider different static risk measures and dynamic risk measures in order to determine the solvency capital requirement of a life insurer or pension fund. Secondly we study the impact of the time horizon of long-term guarantee products on these capital. We perform a comparison with the solvency capital required under the Solvency II regulatory framework as defined in Section~\ref{chap:static_approach:sii}.
+
+We only focus on the impact of the time horizon of the product on the equity risk and then, on the level of the solvency capital. To do so, we set a financial market modeled by a Black-Scholes-Merton model (\cite{BlackScholes1973} and~\cite{Merton1973}) and we construct a portfolio in it by means of either a life cycle strategy or a constant portfolio allocation strategy or a static strategy. We present our results in the body of the chapter for the constant portfolio allocation strategy, which gives more readable formul\ae, but the corresponding results for the life cycle and static strategies can be found in Appendix~\ref{app:iterated_measures}.
+
+The life insurer or pension fund offers a fixed guaranteed rate on a certain time horizon, which could correspond to a Defined Contribution pension scheme with a maturity guarantee. We neglect the mortality and underwriting risks by assuming that the company is fully hedged against these risks, which allows us to keep understandable and tractable formul\ae.
+
+More precisely, in the first part of the chapter, we consider the case of static risk measures as also introduced in Section~\ref{chap:static_approach:risk_measures}. In the second part we deal with a particular case of time consistent dynamic risk measures: the iterated risk measures. We consider the natural dynamic generalization of the previous static measures. However these dynamic measures are not time consistent. In order to fulfill this property, we consider their iterated versions by a backward iterations scheme. This approach has been considered in~\cite{HardyWirch2004} and~\cite{Devolder2011} but they observed that the solvency capital became unreasonable. We study the impact of the number of iterations and also of the time horizon.
+
+The chapter is organized as follow. In Section~\ref{chap:iterated_measures:general_framework} we introduce the general framework. We present the financial market (the Black-Scholes-Merton market) in which the pension fund has the possibility to construct its portfolio, with the different investment strategies that we consider, its liabilities and its net value at maturity.
+Then we consider the case of static risk measures (Section~\ref{chap:iterated_measures:static}) with the value at risk and conditional tail expectation measures. We then extend the static framework of Section~\ref{chap:iterated_measures:static} to the dynamic setting with dynamic risk measures in Section~\ref{chap:iterated_measures:dynamic}. We present the useful property of time consistency in Section~\ref{chap:iterated_measures:time_consistency}, along with the iterated VaR and CTE measures. We analyze the asymptotic behavior of the solvency capital given by the iterated VaR. In Section~\ref{chap:iterated_measures:sii} we compute the solvency capital under the Solvency II regulatory framework and finally, we give a numerical illustration in Section~\ref{chap:iterated_measures:numerical_illustration}.
+
+\section{General framework}
+\label{chap:iterated_measures:general_framework}
+%##############################################################################%
+
+Let $W$ be a standard Brownian motion on the complete atomless probability space $\left( \Omega, \mathscr{F}, \mathbb{P} \right)$. We consider its completed natural filtration
+\[
+    \mathbb{F} = {\left( \mathscr{F}_t \right)}_{t \geq 0}~.
+\]
+
+We recall that
+\[
+    \textnormal{L}^1 = \textnormal{L}^1(\Omega, \mathscr{F}, \mathbb{P})
+\]
+is the space of all real-valued $\mathscr{F}$-measurable r.v.'s $X$ such that
+\[
+    \mathbb{E}[|X|] < + \infty~,
+\]
+where two r.v.'s are identified if they coincide $\mathbb{P}$-a.s. We consider an equivalence class $X \in \textnormal{L}^1$ as a r.v.\@ (see also Section~\ref{chap:static_approach:risk_measures}).
+
+We present the financial market in Section~\ref{chap:iterated_measures:general_framework:financial_market}, the assets of the company in Section~\ref{chap:iterated_measures:general_framework:assets}, its liabilities in Section~\ref{chap:iterated_measures:liabilities} and its final net value in Section~\ref{chap:iterated_measures:fnw}.
+
+\subsection{Financial market}
+\label{chap:iterated_measures:general_framework:financial_market}
+%##############################################################################%
+
+The financial market is composed of a bank account $B$ and a stock $S$. We follow the same assumptions as in the model of Black, Scholes and Merton (see~\cite{BlackScholes1973} and~\cite{Merton1973}). There are no transaction costs, taxes or problems with indivisibilities of assets and trading takes place continuously in time. The short-term interest rate is known and is constant through time. The dynamic of the bank account\index{bank account} is then given by
+\[
+    \diff B(t) = r B(t) \diff t~,
+\]
+for $t \geq 0$, with $B(0) = 1$ and $r \in \mathbb{R}$ being the constant (risk-free) short-term interest rate. We have that
+\[
+    B(t) = e^{rt}~,
+\]
+for each $t \geq 0$. As the term-structure is flat and known with certainty, the price at time $t \geq 0$ of a zero-coupon bond\index{zero-coupon bond} paying one unit of currency at maturity $s \geq 0$, $t \leq s$, is given by
+\[
+    P(t,s) = \frac{B(t)}{B(s)} = e^{-r(s-t)}~.
+\]
+
+We assume that the stock pays no dividends or other distributions and is modeled by a geometric Brownian motion\index{geometric Brownian motion} with the following stochastic differential equation (SDE),
+\[
+    \diff S_t = \mu S_t \diff t + \sigma S_t \diff W_t~,
+\]
+for $t \geq 0$, with $S_0 = 1$, $\mu, \sigma \in \mathbb{R}$ and $\sigma > 0$. We then have that \[
+    S_t = e^{\left( \mu - \frac{\sigma^2}{2} \right) t + \sigma W_t}~,
+\]
+for each $t \geq 0$. We finally assume that short selling of all assets is allowed without any penalties.
+
+\subsection{Assets}
+\label{chap:iterated_measures:general_framework:assets}
+%##############################################################################%
+
+We consider a life insurer or pension fund which has the possibility to invest in this market. The assets side of its balance sheet is composed of a portfolio invested in the bank account $B$ and the stock $S$. Let $A_0 > 0$ be the initial value of the portfolio, $\theta \in \mathbb{R}$ be the initial proportion of the portfolio invested in the stock (we recall that short selling is allowed) and $1 - \theta$ be the one invested in the bank account. We denote the portfolio process by
+\[
+    A^{\theta} = {\left( A^{\theta}_t \right)}_{t \geq 0}~,
+\]
+with $A^{\theta}_0 = A_0 $. Two investment strategies are considered. In Section~\ref{chap:iterated_measures:dynamic_strategy} we set a dynamic strategy and a static strategy is defined in Section~\ref{chap:iterated_measures:static_strategy}.
+
+\subsubsection{Dynamic investment strategy}
+\label{chap:iterated_measures:dynamic_strategy}
+%##############################################################################%
+
+Let $t \geq 0$. We assume that
+\begin{align*}
+    A^{\theta}_t &= \Theta(t) A^{\theta}_t + (1-\Theta(t)) A^{\theta}_t \\
+    &= \eta^S_t S_t + \eta^B_t B(t),
+\end{align*}
+where $\eta^S_t$ denotes the number of shares of the stock and $\eta^B_t$ the number of shares of the bank account, held at time $t$.  The function
+\[
+    \Theta : [0 , + \infty) \longrightarrow \mathbb{R}~,
+\]
+with $\Theta (0) = \theta$, is called the (dynamic) investment strategy function. The amount $\Theta(t)$ describes the proportion of the portfolio invested in the stock at time $t$. In the following we consider two particular forms for this function.
+
+\begin{example}\label{ex:theta_life_cycle}
+    The first case we consider is a life cycle strategy\index{life cycle strategy} over a period $[0,T]$, $T > 0$. The investment strategy function $\Theta$ is given by
+    \begin{equation*}
+        \Theta(t) =
+            \begin{cases}
+                \theta & \text{if $ t \in [0,T_0]$} \\
+                \theta \frac{T - t}{T - T_0} & \text{if $ t \in (T_0,T]$}~,
+            \end{cases}
+    \end{equation*}
+    for some $T_0 \in [0, T)$. We invest a proportion $\theta$ in the stock between dates $0$ and $T_0$, and then we decrease linearly this proportion towards $0$ at the maturity of the product (see~\cite{DevolderJanssenManca2012}). This is motivated by a high investment in equities for young ages, called the accumulation phase, in order to boost returns. When the policyholder gets older, this risky investment is reduced in order to be more conservative as we get closer to the maturity. This second period is called the consolidation phase. This strategy is often met in practice and that is why we consider it here, while we do not have any convincing theoretical justification behind this behavior.
+\end{example}
+
+\begin{example}\label{ex:theta_constant}
+    The second case is a constant (dynamic) strategy (\emph{constant portfolio allocation}\index{constant allocation strategy}) where $\Theta$ is defined by
+    \begin{equation*}
+        \Theta(t) = \theta~,
+    \end{equation*}
+    for $t \geq 0$. This strategy over a certain period $[0,T]$, $T > 0$, can be seen as a particular case of the previous one with $T_0 = T$.
+\end{example}
+
+We assume now that the portfolio is self-financing. Its SDE is then given by
+\begin{align*}
+    \diff A^{\theta}_t = \eta^S_t \diff S_t + \eta^B_t \diff B(t)~,
+\end{align*}
+with $A^{\theta}_0 = A_0$ and as $\Theta(t)$ denotes the proportion invested in the stock,
+\begin{align*}
+    \eta^S_t = \Theta(t) \frac{A^{\theta}_t}{S_t} \quad \text{and} \quad\eta^B_t = (1-\Theta(t)) \frac{A^{\theta}_t}{B(t)}~.
+\end{align*}
+We then compute that
+\begin{align*}
+    \diff A^{\theta}_t &= \left[ \Theta(t) \mu + (1-\Theta(t)) r \right] A^{\theta}_t \diff t + \Theta(t) \sigma A^{\theta}_t \diff W_t\\
+    &= \delta(\Theta,t) A^{\theta}_t \diff t + \rho(\Theta,t) A^{\theta}_t \diff W_t~,
+\end{align*}
+with
+\[
+    \delta(\Theta,t) = \Theta(t) \mu + (1-\Theta(t)) r ~,
+\]
+and
+\[
+    \rho(\Theta,t) = \Theta(t) \sigma~.
+\]
+We finally have that
+\begin{equation}\label{eq:portfolio_dynamic_strategy}
+    A^{\theta}_t = A_0 \exp \left[ \int_0^t \left( \delta(\Theta,s) - \frac{\rho{(\Theta,s)}^2}{2} \right) \diff s +  \int_0^t \rho(\Theta,s) \diff W_s \right]~.
+\end{equation}
+
+\begin{example}
+    Under the life cycle strategy given in example~\ref{ex:theta_life_cycle}, equation~\eqref{eq:portfolio_dynamic_strategy} becomes
+    \begin{equation}\label{eq:portfolio_life_cycle_1}
+        A^{\theta}_t = A_0 \exp \left[ \left( \theta \mu + (1-\theta) r - \frac{\theta^2 \sigma^2}{2} \right) t + \theta \sigma W_t \right]~,
+    \end{equation}
+    if $t \leq T_0$, and
+    \begin{align}\label{eq:portfolio_life_cycle_2}
+        A^{\theta}_t = & A_0 \exp \left[ \left( \theta \mu + (1-\theta) r - \frac{\theta^2 \sigma^2}{2} \right) T_0 + \theta \sigma W_{T_0} \right. \notag \\
+        & + r (t-T_0) + \theta \frac{\mu - r}{T - T_0} \left( T (t-T_0) - \frac{t^2 - T_0^2}{2}\right) \notag \\
+        & - \frac{\theta^2\sigma^2}{2 {(T-T_0)}^2} \left( T^2(t-T_0) + \frac{t^3 - T_0^3}{3} - T(t^2-T_0^2 ) \right) \notag \\
+        & + \left. \frac{\theta \sigma}{T-T_0} \int_{T_0}^t T- s \diff W_s \right]~,
+    \end{align}
+    if $t \in (T_0,T]$. If we consider the constant portfolio allocation strategy of Example~\ref{ex:theta_constant}, we compute that equation~\eqref{eq:portfolio_dynamic_strategy} is also given by equation~\eqref{eq:portfolio_life_cycle_1} for all $t \geq 0$.
+\end{example}
+
+\subsubsection{Static investment strategy}
+\label{chap:iterated_measures:static_strategy}
+%##############################################################################%
+
+Under the static strategy nothing is done after the initial allocation. So for $t \geq 0$, the portfolio is simply given by
+\begin{align*}
+    A^{\theta}_t &= \theta A_0 S_t + (1-\theta) A_0 B(t) \\
+    &= \theta A_0 e^{\left( \mu - \frac{\sigma^2}{2} \right) t + \sigma W_t} + (1-\theta) A_0 e^{rt}~.
+\end{align*}
+If $\theta \in [0,1]$, we have $A_T^\theta(\omega) > 0$ for all $\omega \in \Omega$. However if $\theta < 0$ or $\theta > 1$, there exists $ A \subseteq \Omega$ with $ \mathbb{P} [A] > 0$, such that $A_T^\theta(\omega) \leq 0$ for all $\omega \in A$. We then assume that $\theta \in [0,1]$ under this strategy.
+
+\subsection{Liabilities}
+\label{chap:iterated_measures:liabilities}
+%##############################################################################%
+
+The liabilities side of the balance sheet of the life insurer or pension fund is composed of one product, namely a fixed guaranteed rate product. Let $T > 0$ be the maturity of this product (the date of the payment of the benefit) and $r_G \in \mathbb{R}$ the continuous (fixed) guaranteed rate by the pension fund over the time horizon $T$ and on an initial unique contribution $\pi_0 > 0$. We assume that there is no mortality and underwriting risks by assuming that the pension fund is fully hedged against these risks. The liability at maturity is then given by
+\[
+    L_T = \pi_0 e^{r_G T}~.
+\]
+The fair value of the liability is given by the present value of the liability at maturity, i.e.\@ is given by
+\begin{align*}
+    L_t &= \pi_0 e^{r_G T} P(t,T)~,
+\end{align*}
+for $t \in [0,T]$. We also set the initial value of the portfolio to the premium, i.e.\@ $A_0 = \pi_0$.
+
+\begin{remark}
+  This setting could correspond to a Defined Contribution pension scheme with a maturity guarantee over each contribution. We consider here only one contribution, but a generalization to several contributions or a continuous payment of contributions can be performed. For instance, for $T \in \mathbb{N}$ and with several contributions $\pi_t > 0 $ paid at time $t \in \{0, \dots, T-1\}$, we define the liability at maturity by
+  \[
+    L_T = \sum_{t=0}^{T-1} \pi_t e^{r_G (T-t)}~,
+  \]
+  where the guaranteed interest rate is the same for each contribution, in the context of constant interest rates, and we set a new portfolio $\hat{A}^\theta$, with $\hat{A}^\theta_0 = A_0 = \pi_0$ and
+  \[
+    \hat{A}^\theta_t = \left( \hat{A}^\theta_{t-1} + \pi_t \right) \frac{A^\theta_t}{A^\theta_{t-1}}~,
+  \]
+  for $t \in \{1, \dots, T\}$.
+\end{remark}
+
+\subsection{Net value}
+\label{chap:iterated_measures:fnw}
+%##############################################################################%
+
+Let $T > 0$ be the maturity of the product sold by the company. The \emph{net value}\index{net value} is simply given by the difference between the market values of its assets and liabilities, i.e.\@ is given by the r.v.
+\[
+    N_t(\theta) = A^{\theta}_t - L_t~,
+\]
+for $0 \leq t \leq T$. In particular, the life insurer or pension fund faces a loss at maturity under scenario $\omega \in \Omega$ if
+\[
+    N_T(\theta) (\omega) < 0~.
+\]
+
+\section{Static risk measures}
+\label{chap:iterated_measures:static}
+%##############################################################################%
+
+In this section we consider the case of static risk measures as presented in Section~\ref{chap:static_approach:risk_measures}. In Section~\ref{chap:iterated_measures:static:var}, we first consider the case of the VaR as defined in Section~\ref{chap:static_approach:risk_measures:var}. However, this measure only looks at the probability of a loss or shortfall, but does not consider the possible level of the shortfall when it occurs. This is why we also consider the TVaR, and more particularly, the CTE measure in Section~\ref{chap:iterated_measures:static:cte}.
+
+These two measures depend on a parameter called the level of confidence. In order to adapt more efficiently the level of confidence of the risk measure to the characteristics of the product sold by the company, we introduce the following function.
+
+\begin{definition}
+    A (static) confidence function $\alpha$ is a function
+    \begin{align*}
+        \alpha~:~\mathbb{N} & \longrightarrow (0,1) \\
+        T &\longmapsto \alpha(T)
+    \end{align*}
+    where $T > 0$ an integer stands for the maturity.
+\end{definition}
+
+\begin{remark}
+    A confidence function is simply a function which sets the confidence level of the (static) risk measure considered in terms of the maturity $T > 0$ of the product.
+\end{remark}
+
+\begin{example}\label{ex:static_confidence_function}
+    For instance, we consider an increasing function with the maturity. Let $\epsilon \in (0,1)$ and we define
+    \begin{align*}
+        \alpha_1(T) = \epsilon^T~,
+    \end{align*}
+    for all $T > 0$. Let $T > 0$ be an integer and we assume that it is expressed in years. If we see $\epsilon$ as the yearly probability of not defaulting and if we assume an independent yearly probability of default, then $\epsilon^T$ is simply the probability of not defaulting over the period $[0,T]$. In particular, we can fix $\epsilon = 99.5~\%$ as in the Solvency II regulatory framework of Section~\ref{chap:static_approach:sii}. Then, $\alpha_1(1) = 99.5~\%$ and $\alpha_1(45) \approx 79.807~\%$.
+\end{example}
+
+In the following, we set a confidence function $\alpha$ and a maturity $T > 0$. We also define
+\[
+    \textnormal{L}_T^1 = \textnormal{L}^1(\Omega, \mathscr{F}_T, \mathbb{P})
+\]
+as the subspace of $\textnormal{L}^1(\Omega, \mathscr{F}, \mathbb{P})$ of $\mathscr{F}_T$-measurable r.v.'s. We have that
+\[
+    N_T(\theta) \in \textnormal{L}_T^1~.
+\]
+
+\begin{remark}\label{rem:results-constant}
+    In order to ease the reading, results are presented only under the constant portfolio allocation strategy. For the life cycle and static strategies, we refer to Sections~\ref{chap:iterated_measures:appendix_life_cycle} and~\ref{chap:iterated_measures:appendix_static} of Appendix~\ref{app:iterated_measures}.
+\end{remark}
+
+\subsection{Value at risk}
+\label{chap:iterated_measures:static:var}
+%##############################################################################%
+
+The solvency capital under the constant strategy given by the value at risk is computed in the following result. We consider two reference instruments. We either invest the capital in a zero-coupon bond with the same maturity than the product,
+\[
+    R = \frac{1}{P(0,T)} \in \mathbb{R}~,
+\]
+or invest it in the portfolio of assets,
+\[
+    R = \frac{A_T^{\theta}}{A_0} \in \textnormal{L}_T^1~.
+\]
+
+\begin{proposition}\label{prop:var_constant_strategy}
+    Under the constant portfolio allocation strategy of Example~\ref{ex:theta_constant}, the solvency capital is given by the positive part of
+    \begin{multline*}
+        \VaR^{\alpha(T)} \left( N_T(\theta) \right) = L_0 - P(0,T) A_0 \exp \left[\left( \theta \mu + (1-\theta) r - \frac{\theta^2 \sigma^2}{2} \right) T \right. \\
+        \left.+ \theta\sigma \sqrt{T} \Phi^{-1} \left( 1 - \alpha(T) \right) \vphantom{\frac{\theta^2 \sigma^2}{2}} \right]~,
+    \end{multline*}
+    with the reference instrument such that
+    \[
+        R = \frac{1}{P(0,T)}~,
+    \]
+    and
+    \begin{multline*}
+        \VaR^{\alpha(T)}\left( N_T(\theta) \right) = L_T \exp \left[ - \left( \theta \mu + (1-\theta) r - \frac{\theta^2 \sigma^2}{2} \right) T \right. \\
+        \left. - \theta \sigma \sqrt{T} \Phi^{-1} \left(1 - \alpha(T) \right) \vphantom{\frac{\theta^2 \sigma^2}{2}} \right] - A_0~,
+    \end{multline*}
+    with the reference instrument is such that
+    \[
+        R = \frac{A_T^{\theta}}{A_0}~.
+    \]
+\end{proposition}
+
+\begin{proof}
+    We consider the case $T_0 = T$ in Proposition~\ref{prop:var_life_cycle_strategy}.
+\end{proof}
+
+\begin{remark}
+    In the case of
+    \[
+        R = \frac{1}{P(0,T)}~,
+    \]
+    the solvency capital in Propositions~\ref{prop:var_life_cycle_strategy} and~\ref{prop:var_constant_strategy} are given as the fair value of the liability minus the present value of the portfolio under a bad event. However when
+    \[
+        R = \frac{A_T^{\theta}}{A_0}~,
+    \]
+    they are given as a kind of present value of the liability according to the portfolio under a bad event minus the initial value of the portfolio.
+\end{remark}
+
+We are now able to determine the optimal proportion $ \theta $ invested in the stock which minimizes the solvency capital required. We define $\hat{\theta}_{\VaR}\left(\alpha(T)\right)$ as the set of optimal $\theta$'s, i.e.
+\begin{equation*}
+    \hat{\theta}_{\VaR}\left(T, \alpha\right) = \argmin_{\theta \in \mathbb{R}} \VaR^{\alpha(T)}\left( N_T(\theta) \right)~.
+\end{equation*}
+In the following result we see that this set is a singleton.
+
+\begin{corollary}\label{cor:var_theta}
+    Under the constant portfolio allocation strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{align}\label{eq:var_theta}
+        \hat{\theta}_{\VaR}\left(T, \alpha\right) & = \frac{\mu-r}{\sigma^2} + \frac{1}{\sigma \sqrt{T}}\Phi^{-1} \left(1 - \alpha(T) \right)~,
+    \end{align}
+    when
+    \[
+        R = \frac{1}{P(0,T)}~,
+    \]
+    and the optimal proportion is the same if
+    \[
+        R = \frac{A_T^{\theta}}{A_0}~.
+    \]
+\end{corollary}
+
+\begin{proof}
+    We consider the case $T_0 = T$ in Corollary~\ref{cor:var_theta_life_cycle}.
+\end{proof}
+
+\begin{remark}
+    We observe that the first term in equation~\eqref{eq:var_theta} is the proportion which maximizes the expected utility of the portfolio with the logarithmic utility function (which turns out to maximize the log return of the portfolio), also called the Merton's coefficient. The impact of the insurance product appears with the second term. Typically $1 - \alpha(T)$ is small, so if we assume that it is less than 50~\% for all $T$, $\Phi^{-1} \left(1 - \alpha(T)\right) < 0$ and the optimal $\theta$ is bounded by the Merton's coefficient.
+\end{remark}
+
+\subsection{Conditional tail expectation}
+\label{chap:iterated_measures:static:cte}
+%##############################################################################%
+
+The TVaR, also called the Average Value at Risk in~\cite{FoellmerSchied2011}, which is the arithmetic average of the VaR for confidence levels ranging from $\alpha$ to $1$.
+
+\begin{definition}\label{def:tvar}
+    The \emph{tail value at risk}\index{tail value at risk} (TVaR) of $X \in \textnormal{L}^1$ at level $\alpha \in (0,1)$ is given by
+    \[
+        \TVaR^{\alpha}(X) = \frac{1}{1 - \alpha} \int_{\alpha}^1 \VaR^{\xi}(X) \diff \xi~.
+    \]
+\end{definition}
+
+This risk measure satisfies the axioms of a coherent risk measure. It is closely related to the following measure, which is not, in general, a convex risk measure (see Theorem~\ref{thm:tvar_cte} below).
+
+\begin{definition}\label{def:cte}
+    The \emph{conditional tail expectation}\index{conditional tail expectation} (CTE) of $X \in \textnormal{L}^1$ at level $\alpha \in (0,1)$ is given by
+    \begin{align}\label{eq:cte}
+        \CTE^{\alpha}(X) = \mathbb{E} \left[ - X \cdot R^{-1} \left\vert - X \cdot R^{-1} > \VaR^{\alpha}(X) \right. \right]~.
+    \end{align}
+\end{definition}
+
+From~\cite[Lemma~4.51 and Corollary~4.54]{FoellmerSchied2011} or~\cite{DhaeneVanduffelGoovaertsKaasTangVyncke2006}, we have the following theorem which relates the TVaR and CTE measures.
+
+\begin{theorem}\label{thm:tvar_cte}
+    For $X \in \textnormal{L}^1$ and $\alpha \in (0,1)$,
+    \[
+        \TVaR^{\alpha}(X) = \CTE^{\alpha}(X)~,
+    \]
+    if $X \cdot R^{-1}$ has a continuous distribution at level $1 - \alpha$,
+    \[
+        \mathbb{P} \left[ X \cdot R^{-1} \leq q_{X \cdot R^{-1}}^{+} (1 - \alpha)\right] = 1 - \alpha~.
+    \]
+\end{theorem}
+
+Since the market value of the assets of the company and the reference instruments that we consider follow a continuous distribution, we compute the solvency capital given by the CTE measure. We have the subsequent proposition under the constant strategy.
+
+\begin{proposition}\label{prop:cte_constant}
+    Under the constant portfolio allocation strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{multline*}
+        \CTE^{\alpha(T)}\left( N_T(\theta) \right) = L_0 - P(0,T) A_0 \exp\left[ \left( \theta \mu + (1-\theta) r \right) T \right] \\
+        \times \frac{\Phi \left( \Phi^{-1} \left( 1 - \alpha(T) \right) - \theta\sigma \sqrt{T} \right)}{1 - \alpha(T)}~,
+    \end{multline*}
+    with the reference instrument such that
+    \[
+        R = \frac{1}{P(0,T)}~,
+    \]
+    and
+    \begin{multline*}
+        \CTE^{\alpha(T)}\left( N_T(\theta) \right) = L_T \exp \left[ - \left( \theta \mu + (1-\theta) r \right) T \right] \\
+        \times \frac{1 - \Phi \left( \Phi^{-1} \left(1 - \alpha(T) \right) - \theta\sigma \sqrt{T} \right)}{\alpha(T)} - A_0~,
+    \end{multline*}
+    with the reference instrument is such that
+    \[
+        R = \frac{A_T^{\theta}}{A_0}~.
+    \]
+\end{proposition}
+
+\begin{proof}
+    We consider the case $T_0 = T$ in Proposition~\ref{prop:cte_life_cycle_strategy}.
+\end{proof}
+
+\section{Dynamic risk measures}
+\label{chap:iterated_measures:dynamic}
+%##############################################################################%
+
+The purpose of this section is to present the mathematical framework of dynamic risk measures. Let $n \geq 1$ be an integer. We again fix a date $T > 0$. We set a partition of $[0, T]$ into $n$ intervals,
+\[
+    0 = t_0 < t_1 < \cdots < t_n = T~,
+\]
+and we denote the set of the left-endpoints of these intervals by $\mathbb{T}$,
+\[
+    \mathbb{T} = \{t_0, t_1, \dots, t_{n-1} \}~.
+\]
+
+In this section, we consider a filtration
+\[
+    \mathbb{F} = {\left(\mathscr{F}_t\right)}_{t \in \mathbb{T} \cup \{T\}}~,
+\]
+which models the information available through time---see for instance the filtration generated by the Brownian motion in Section~\ref{chap:iterated_measures:general_framework:financial_market}. The $\sigma$-algebra $\mathscr{F}_t$ is then the information available at date $t \in \mathbb{T} \cup \{T\}$. We also assume that
+\[
+    \mathscr{F}_0 = \{\emptyset, \Omega \}~.
+\]
+
+For $t \in \mathbb{T} \cup \{T\}$, we define
+\[
+    \textnormal{L}_t^1 = \textnormal{L}^1(\Omega, \mathscr{F}_t, \mathbb{P})
+\]
+as the subspace of $\textnormal{L}^1(\Omega, \mathscr{F}, \mathbb{P})$ of $\mathscr{F}_t$-measurable r.v.'s, and we identify $\textnormal{L}_0^1$ with the set of all real numbers $\mathbb{R}$.
+
+In Section~\ref{chap:static_approach:risk_measures}, we considered the computation of the capital requirement at time $0$. The purpose of this section is to compute this capital at time $t$, taking into account the information $\mathscr{F}_t$ available. For instance, we could recalculate the capital at time $t$ by means of a risk measure defined in Section~\ref{chap:static_approach:risk_measures}, but also by conditioning on the information $\mathscr{F}_t$ available. This is actually what is done in practice. However, such a method does not usually fulfilled an important and useful property.
+
+In Section~\ref{chap:iterated_measures:dynamic:definitions} we first define conditional and dynamic risk measures and give the generalization of the VaR and TVaR in Section~\ref{chap:iterated_measures:dynamic:some_examples}.
+
+\subsection{Definitions}
+\label{chap:iterated_measures:dynamic:definitions}
+%##############################################################################%
+
+The capital computed in this section is then a r.v.\@ which is $\mathscr{F}_t$-measurable and invested in a \emph{reference instrument}\index{reference instrument} between time $t$ and $T$, with final value $R_t \in \textnormal{L}_T^1$. The reference instrument $R_t$ is such that $R_t(\omega) > 0$, for all $\omega \in \Omega$. For instance, if $P(t,T)$ is the price at time $t$ of a zero-coupon bond paying one unit of currency at time $T$, and if the capital computed at time $t$ is invested in that product, then
+\[
+    R_t = \frac{1}{P(t,T)} \in \textnormal{L}_t^1~.
+\]
+However, if the capital is invested in a portfolio of assets and if $A_T \in \textnormal{L}_T^1$ is the value at time $T$ of one unit of currency invested in this portfolio between $0$ and $T$, and $A_t \in \textnormal{L}_t^1$ the intermediate value of this investment at time $t$, we then have that
+\[
+    R_t = \frac{A_T}{A_t} \in \textnormal{L}_T^1~.
+\]
+From now one, we fix a sequence ${\left(R_t\right)}_{t \in \mathbb{T}}$ of reference instruments.
+
+% By analogy to the reference instrument in which we invest the capital, we define the corresponding \emph{discount factor}\index{discount factor} $D_t$ by
+% \[
+%     D_t = R_t^{-1} \in \textnormal{L}_T^1~.
+% \]
+% The product $X \cdot D_t$ is then the \emph{present value}\index{present value} of the financial amount $X$ at time $t$. As in Section~\ref{chap:static_approach:risk_measures}, the present value in that context means that the risk $X$ has been actualized at time $t$ according to the reference instrument $R_t$ in which the capital has to be invested. We then have the sequence ${\left(D_t\right)}_{t \in \mathbb{T}}$ of discount factors.
+
+We first consider the definition of a risk measure at time $t$, called a conditional risk measure. We refer the reader to~\cite{Trevino-Aguilar2011},~\cite{AcciaioGoldammer2011},~\cite{AcciaioPenner2011} and~\cite{FoellmerSchied2011} for a detailed study of the measures presented in this section.
+
+\begin{definition}\label{def:conditional_risk_measure}
+    A function $\rho_t$ on $\textnormal{L}_T^1$,
+    \[
+        \rho_t~:~\textnormal{L}_T^1 \longrightarrow \textnormal{L}_t^1~,
+    \]
+    is called a \emph{conditional risk measure}\index{conditional risk measure} if the following properties hold, for $X,Y \in \textnormal{L}_T^1$,
+    \begin{itemize}[label={--}]
+        \item (antimonotonicity) $X \leq Y$ implies $\rho_t(X) \geq \rho_t(Y)$;
+        \item (conditional cash invariance) for all $m_t \in \textnormal{L}_t^1$,
+        \[
+            \rho_t \left(X + m_t \cdot R_t\right) = \rho_t(X) - m_t~;
+        \]
+        \item (normalization) $\rho_t(0) = 0$.
+    \end{itemize}
+\end{definition}
+
+\begin{remark}\label{rem:cond_static}
+    If $t = 0$, we get back Definition~\ref{def:static_risk_measure} and static risk measures are then a particular case of conditional risk measures.
+\end{remark}
+
+As in the static case presented in Section~\ref{chap:static_approach:risk_measures}, we can consider two additional properties which extend convex and coherent risk measures to conditional risk measures.
+
+\begin{definition}
+    A conditional risk measure $\rho_t$ on $\textnormal{L}_T^1$ is called \emph{convex}\index{conditional risk measure!convex} if for $\lambda_t \in \textnormal{L}_t^1$ such that $0 \leq \lambda_t \leq 1$, and $X, Y \in \textnormal{L}_T^1$,
+    \[
+        \rho_t(\lambda_t X + (1 - \lambda_t) Y) \leq \lambda_t \rho_t(X) + (1 - \lambda_t) \rho_t(Y)~.
+    \]
+    Furthermore, it is called \emph{coherent}\index{conditional risk measure!coherent} if it is convex and conditionally positively homogeneous, i.e.\@ for $\lambda_t \in \textnormal{L}_t^1$ such that $\lambda_t \geq 0$ and $X \in \textnormal{L}_T^1$,
+    \[
+        \rho_t(\lambda_t X) = \lambda_t \rho_t(X)~.
+    \]
+\end{definition}
+
+A conditional risk measure at time $t$ is then a function from $\textnormal{L}_T^1$ into $\textnormal{L}_t^1$. A dynamic risk measure is just a sequence of conditional risk measures.
+
+\begin{definition}
+    A \emph{dynamic risk measure}\index{dynamic risk measure} $\rho$ on $\textnormal{L}_T^1$ is a sequence
+    \[
+        \rho = {\left(\rho_t\right)}_{t \in \mathbb{T}}~,
+    \]
+    of conditional risk measures $\rho_t$ on $\textnormal{L}_T^1$, for $t \in \mathbb{T}$. It is called \emph{convex}\index{dynamic risk measure!convex} (resp.\@ \emph{coherent}\index{dynamic risk measure!coherent}) if $\rho_t$ is convex (resp.\@ coherent) for all $t \in \mathbb{T}$.
+\end{definition}
+
+\subsection{Some measures}
+\label{chap:iterated_measures:dynamic:some_examples}
+%##############################################################################%
+
+We can now extend the VaR to the dynamic setting. We first consider the conditional VaR at time $t$ which is obtained by conditioning on the information $\mathscr{F}_t$ available.
+
+\begin{definition}\label{def:cond_var}
+    The \emph{conditional value at risk}\index{value at risk!conditional} (conditional VaR) at time $t$ of $X \in \textnormal{L}_T^1$ at level $\alpha \in (0,1)$ is given by
+    \[
+        \VaR_t^{\alpha}(X) = - \essinf \left \{ V \in \textnormal{L}_t^1 : \mathbb{P} \left[ X \cdot R^{-1}_t \leq V \vert \mathscr{F}_{t} \right] > 1 - \alpha \right \}~,
+    \]
+    where $\essinf$ stands for the essential infimum of a set of r.v.'s as defined in~\cite{FoellmerSchied2011}.
+\end{definition}
+
+This conditional risk measure is not convex while it is conditionally positively homogeneous (see~\cite{FoellmerSchied2011}). We are now able to define the dynamic generalization of the static VaR measure, called here the recalculated VaR measure, which is simply the sequence of conditional VaR measures. This measure is called \emph{recalculated} in the sense that we recalculate the capital at each date $t$ according to the information newly available.
+
+\begin{definition}\label{def:rec_var}
+    The \emph{recalculated value at risk}\index{value at risk!recalculated} (recalculated VaR) measure on $\textnormal{L}_T^1$ is defined by the sequence ${\left( \VaR_{t}^{\alpha_t} \right)}_{t \in \mathbb{T}}$, with $\alpha_t \in (0,1)$, for $t \in \mathbb{T}$.
+\end{definition}
+
+We now extend the CTE to the dynamic setting. We first define the conditional CTE by conditioning equation~\eqref{eq:cte} on the information $\mathscr{F}_t$ available.
+
+\begin{definition}\label{def:cond_cte}
+    The \emph{conditional CTE}\index{conditional tail expectation!conditional} at time $t$ of $X \in \textnormal{L}_T^1$ at level $\alpha \in (0,1)$ is given by
+    \[
+        \CTE_t^{\alpha}(X) = \mathbb{E} \left[ - X \cdot R_t^{-1} \left\vert - X \cdot R_t^{-1} > \VaR_t^{\alpha}(X) \textnormal{ and } \mathscr{F}_{t} \right. \right]~.
+    \]
+\end{definition}
+
+We again define the dynamic version by considering the sequence of conditional CTE\@. We call this measure the recalculated CTE\@.
+
+\begin{definition}\label{def:rec_cte}
+    The \emph{recalculated CTE}\index{conditional tail expectation!recalculated} measure on $\textnormal{L}_T^1$ is defined by the sequence ${\left( \CTE_{t}^{\alpha_t} \right)}_{t \in \mathbb{T}}$, with $\alpha_t \in (0,1)$, for $t \in \mathbb{T}$.
+\end{definition}
+
+\section{Time consistency and iterated measures}
+\label{chap:iterated_measures:time_consistency}
+%##############################################################################%
+
+A useful property satisfied by some dynamic risk measures is called time consistency. A time consistent risk measure tells us that if we prefer a position tomorrow, in almost all states of nature, then we already prefer it today (see~\cite{FoellmerSchied2011},~\cite{AcciaioPenner2011} or~\cite{DetlefsenScandolo2005}, for instance). We give an example in Chapter~\ref{chap:composition} which illustrates the possible impact of the use of a measure which is not time consistent.
+
+\begin{definition}\label{def:time_consistency}
+    A dynamic risk measure $\rho$ on $\textnormal{L}_T^1$ is called \emph{time consistent}\index{dynamic risk measure!time consistent} if
+    \[
+        \rho_{t_{i+1}} (X) \leq \rho_{t_{i+1}} (Y)~,
+    \]
+    implies
+    \[
+        \rho_{t_{i}} (X) \leq \rho_{t_{i}} (Y)~,
+    \]
+    for all $i \in \{ 0, 1, \dots , n - 2\}$ and $X,Y \in \textnormal{L}_T^1$.
+\end{definition}
+
+\begin{remark}
+    We recall that inequalities and equalities between r.v.'s are meant to hold $\mathbb{P}$-a.s.
+\end{remark}
+
+The recalculated VaR and CTE presented in Section~\ref{chap:iterated_measures:dynamic:some_examples} are not time consistent (see~\cite[Example 11.13]{FoellmerSchied2011}). However, we present here a method (see Corollary~\ref{cor:dynamic_programming_principle}) to construct a time consistent measure based on any dynamic risk measure. This property of time consistency is closely linked to the following dynamic programming principle (see Lemma~\ref{lem:dynamic_programming_principle}).
+
+\begin{definition}\label{def:dynamic_programming_principle}
+    A dynamic risk measure $\rho$ on $\textnormal{L}_T^1$ is called \emph{iterated}\index{dynamic risk measure!iterated} if
+    \[
+        \rho_{t_{i}} (X) = \rho_{t_{i}} \left(- \rho_{t_{i + 1}} (X) R_{t_{i + 1}} \right)~,
+    \]
+    for $i \in \{ 0, 1, \dots , n - 2\}$ and $X \in \textnormal{L}_T^1$.
+\end{definition}
+
+Time consistent and iterated risk measures are linked through the subsequent result of~\cite{FoellmerSchied2011}.
+
+\begin{lemma}\label{lem:dynamic_programming_principle}
+    Let $\rho$ be a dynamic risk measure on $\textnormal{L}_T^1$. The following conditions are equivalent,
+    \begin{itemize}
+        \item[(a)] $\rho$ is time consistent;
+        \item[(b)] if
+        \[
+            \rho_{t_{i + 1}} (X) = \rho_{t_{i + 1}} (Y)~,
+        \]
+        then
+        \[
+            \rho_{t_{i}} (X) = \rho_{t_{i}} (Y)~,
+        \]
+        for all $i \in \{ 0, 1, \dots , n - 2\}$ and $X,Y \in \textnormal{L}_T^1$;
+        \item[(c)] $\rho$ is iterated.
+    \end{itemize}
+\end{lemma}
+
+\begin{proof}
+    We first prove that (a) implies (b). Let $i \in \{ 0, 1, \dots , n - 2\}$ and $X,Y \in \textnormal{L}_T^1$. If
+    \[
+        \rho_{t_{i + 1}} (X) = \rho_{t_{i + 1}} (Y)~,
+    \]
+    then by time consistency we have either
+    \[
+        \rho_{t_{i}} (X) \leq \rho_{t_{i}} (Y)~,
+    \]
+    or
+    \[
+        \rho_{t_{i}} (X) \geq \rho_{t_{i}} (Y)~,
+    \]
+    and the first conclusion holds.
+
+    We now prove that (b) implies (c). Let $i \in \{ 0, 1, \dots , n - 2\}$ and $X \in \textnormal{L}_T^1$. By the conditional cash invariance and the normalization of the conditional risk measure, we compute that
+    \[
+        \rho_{t_{i + 1}} \left( - \rho_{t_{i + 1}} (X) R_{t_{i + 1}}\right) = \rho_{t_{i + 1}} (X)~,
+    \]
+    and by (b) with $Y$ given by
+    \[
+        Y = - \rho_{t_{i + 1}} (X) R_{t_{i + 1}}~,
+    \]
+    $\rho$ is iterated.
+
+    Finally we see that (c) implies (a). Let $i \in \{ 0, 1, \dots , n - 2\}$ and $X, Y \in \textnormal{L}_T^1$. If
+    \[
+        \rho_{t_{i + 1}} (X) \leq \rho_{t_{i + 1}} (Y)~,
+    \]
+    then by the assumption of recursiveness and the monotonicity of the conditional risk measure, we have
+    \begin{align*}
+        \rho_{t_{i}} (X) &= \rho_{t_{i}} \left( - \rho_{t_{i + 1}} (X) R_{t_{i + 1}} \right) \\
+        & \leq \rho_{t_{i}} \left( - \rho_{t_{i + 1}} (Y) R_{t_{i + 1}} \right) \\
+        & = \rho_{t_{i}} (Y)~,
+    \end{align*}
+    and the proof is complete.
+\end{proof}
+
+This important result tells us that a time consistent risk measure can be computed following a backward iteration scheme. Furthermore it also allows us to construct a time consistent risk measure following this dynamic programming principle. This is formalized in the following corollary.
+
+\begin{corollary}\label{cor:dynamic_programming_principle}
+    Let $\gamma$ be a dynamic risk measure on $\textnormal{L}_T^1$ which is not necessarily time consistent. Then the dynamic risk measure $\rho$ on $\textnormal{L}_T^1$ defined by
+    \[
+        \rho_{t_{n - 1}} (X) = \gamma_{t_{n - 1}} (X)~,
+    \]
+    and
+    \[
+        \rho_{t_{i}} (X) = \gamma_{t_{i}} \left( - \rho_{t_{i + 1}} (X) R_{t_{i + 1}} \right)~,
+    \]
+    for all $i \in \{ 0, 1, \dots , n - 2\}$, is time consistent. Furthermore if $\gamma$ is convex (resp.\@ coherent), then $\rho$ is also convex (resp.\@ coherent).
+\end{corollary}
+
+We finally extend the notion of confidence functions to the dynamic situation, in order to take into account the computation time and the number of steps.
+
+\begin{definition}
+    A dynamic confidence function $\alpha$ is a function
+    \begin{align*}
+        \alpha : [0, +\infty) \times \mathbb{N} \times \mathbb{N} & \longrightarrow (0,1)\\
+        (t , T, n) & \longmapsto \alpha(t,T,n)
+    \end{align*}
+    where $t \geq 0$ stands for the valuation date, $T > 0$ the maturity of the product and $n \in \mathbb{N}$ the number of steps of computation.
+\end{definition}
+
+\begin{example}\label{ex:dynamic_confidence_function}
+    We consider the dynamic generalization $\alpha_2$ of the static confidence function $\alpha_1$ defined in Example~\ref{ex:static_confidence_function}. Let $\epsilon \in (0,1)$. We set
+    \begin{align*}
+        \alpha_2(t,T,n) = \epsilon^{\frac{T}{n}}~,
+    \end{align*}
+    for all $t \geq 0$, $ T > 0$ and $n \in \mathbb{N}$. If $n = 1$, we clearly have that $\alpha_2(t,T,1) = \alpha_1(T)$, for each $t \geq 0$ and $T > 0$. Let $T > 0$ and $n \in \mathbb{N}$. We can assume that $\epsilon^{T/n}$ is the probability of not defaulting over a period of length $T/n$. In this example we see that $\alpha_2$ is independent of the first variable, but we could imagine, for instance, a dynamic confidence function decreasing with the time of computation (see~\cite{HardyWirch2004}).
+\end{example}
+
+In the following, we set a dynamic confidence function $\alpha$, a maturity $T > 0$ and a number of steps $n \in \mathbb{N}$. In Section~\ref{chap:iterated_measures:time_consistency:iterated_var} we construct an iterated risk measure extending the VaR (see~\cite{Devolder2011}) while in Section~\ref{chap:iterated_measures:time_consistency:asymptotic}, we study the impact of an increasing number of iterations and of long maturities. In Section~\ref{chap:iterated_measures:time_consistency:iterated_cte}, we consider the case of the iterated CTE measure (see~\cite{HardyWirch2004}).
+
+\subsection{Iterated value at risk}
+\label{chap:iterated_measures:time_consistency:iterated_var}
+%##############################################################################%
+
+As stated above, the recalculated VaR measure is not time consistent. We now use Corollary~\ref{cor:dynamic_programming_principle} in order to construct a time consistent version of the recalculated VaR. From now on, we assume that
+\[
+    t_i = i\frac{T}{n}~,
+\]
+for $i \in \{0, \dots, n - 1\}$, such that the interval $[0, T]$ has been divided into $n$ intervals of same length. For instance, if $ n = T $, it means that we consider yearly computations.
+
+\begin{definition}\label{def:ivar_iterated_measures}
+    The iterated VaR\index{value at risk!iterated} (IVaR) measure
+    \[
+        \IVaR^{n, T, \alpha} = {\left(\IVaR_{t}^{n, T, \alpha}\right)}_{t \in \mathbb{T}}
+    \]
+    is given by, for $X \in \textnormal{L}^1_T$,
+    \begin{align}\label{eq:ivar_1}
+        \IVaR_{t_{n - 1}}^{n, T, \alpha}(X) = \VaR_{t_{n - 1}}^{\alpha\left(t_{n - 1}, T, n\right)}\left(X\right)~,
+    \end{align}
+    for the first step, and recursively,
+    \begin{align}\label{eq:ivar_2}
+        \IVaR_{t_i}^{n, T, \alpha}(X) = \VaR_{t_i}^{\alpha\left(t_i, T, n\right)}\left( -\IVaR_{t_{i+1}}^{n, T, \alpha}(X) R_{t_{i + 1}}\right)~,
+    \end{align}
+    for $i \in \{0, \dots , n - 2 \}$.
+\end{definition}
+
+\begin{remark}
+    The amount given by equation~\eqref{eq:ivar_1} is then simply the (conditional) VaR of $X$ according to the information available at time $t_{n - 1}$. It is a r.v.\@ where
+    \[
+        \IVaR_{t_{n - 1}}^{n,T, \alpha}(X)(\omega) > 0
+    \]
+    means that a solvency capital has to be brought by the shareholders at time $t_{n - 1}$ under scenario $\omega$, while
+    \[
+        \IVaR_{t_{n - 1}}^{n,T,\alpha}(X)(\omega) \leq 0
+    \]
+    means that no additional amount of capital is needed at time $t_{n - 1}$ under scenario $\omega$, for $\omega \in \Omega$ (the same observation applies for equation~\eqref{eq:ivar_2}). Recursively the quantity given by equation~\eqref{eq:ivar_2} at time $t_i$ is the (conditional) VaR of the capital $-\IVaR_{t_{i + 1}}^{n,T,\alpha}(X)$ capitalized from $t_{i + 1}$ until $T$ with a reference instrument with final value $R_{t_{i + 1}}$.
+\end{remark}
+
+We now compute this solvency capital under the constant portfolio allocation strategy if the reference instruments are zero-coupon bonds.
+
+\begin{proposition}\label{prop:ivar_constant_strategy_zcb}
+    We assume that
+    \[
+        R_t = \frac{1}{P(t,T)}~,
+    \]
+    for all $t \in \mathbb{T}$. Let $ t = t_i \in \mathbb{T}$, for $i \in \{0, \dots, n - 1\}$. Under the constant strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{multline*}
+        \IVaR_{t}^{n,T,\alpha}\left( N_T(\theta)\right) = L_t - P(t,T) A^{\theta}_{t} \exp \left[  \left( \theta\mu + (1-\theta) r - \frac{\theta^2\sigma^2}{2} \right) (T-t)  \vphantom{ \sqrt{\frac{T}{n}} \sum_{t \in \{ t_i, \dots, t_{n - 1}\}} } \right. \\
+        \left. + \theta \sigma \sqrt{\frac{T}{n}} \sum_{t \in \{ t_i, \dots, t_{n - 1}\}}  \Phi^{-1} \left(1 - \alpha\left(t,T,n\right) \right)  \right]~.
+    \end{multline*}
+    In particular,
+    \begin{multline*}
+        \IVaR_{0}^{n,T,\alpha}\left( N_T(\theta)\right) = L_0 - P(0,T) A_{0} \exp \left[  \left( \theta\mu + (1-\theta) r - \frac{\theta^2\sigma^2}{2} \right) T  \vphantom{ \sqrt{\frac{T}{n}} \sum_{t \in \mathbb{T}}} \right. \\
+        \left. + \theta \sigma \sqrt{\frac{T}{n}} \sum_{t \in \mathbb{T}}  \Phi^{-1} \left(1 - \alpha\left(t,T,n\right) \right)  \right]~.
+    \end{multline*}
+\end{proposition}
+
+\begin{proof}
+    Same reasoning as in the proof of Proposition~\ref{prop:ivar_life_cycle_zcb}.
+\end{proof}
+
+If we assume now that the solvency capital is invested in the portfolio, then we have the subsequent result.
+
+\begin{proposition}\label{prop:ivar_constant_strategy_portfolio}
+    We assume that
+    \[
+        R_t = \frac{A_T^{\theta}}{A_t^{\theta}}~,
+    \]
+    for all $t \in \mathbb{T}$. Let $ t = t_i \in \mathbb{T}$, for $i \in \{0, \dots, n - 1\}$. Under the constant strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{multline*}
+        \IVaR_{t}^{n,T,\alpha}\left( N_T(\theta)\right) = L_T \exp \left[ - \left( \theta\mu + (1-\theta) r - \frac{\theta^2\sigma^2}{2} \right) (T-t) \vphantom{\sqrt{\frac{T}{n}}\sum_{\tau \in \{ t_i, \dots, t_{n - 1}\}}} \right. \\
+        - \left. \theta \sigma \sqrt{\frac{T}{n}} \sum_{\tau \in \{ t_i, \dots, t_{n - 1}\}} \Phi^{-1} \left(1 - \alpha\left(\tau,T,n\right) \right) \right] - A_t^\theta~.
+    \end{multline*}
+    In particular,
+    \begin{multline*}
+        \IVaR_{0}^{n,T,\alpha}\left( N_T(\theta)\right) = L_T \exp \left[ - \left( \theta\mu + (1-\theta) r - \frac{\theta^2\sigma^2}{2} \right) T \vphantom{\sqrt{\frac{T}{n}}\sum_{\tau \in \mathbb{T}}} \right. \\
+        - \left. \theta \sigma \sqrt{\frac{T}{n}} \sum_{\tau \in \mathbb{T}} \Phi^{-1} \left(1 - \alpha\left(\tau,T,n\right) \right) \right] - A_0~.
+    \end{multline*}
+\end{proposition}
+
+We are now able to determine the proportion invested in the stock at initial time which minimizes the solvency capital required. This result has to be compared with Corollary~\ref{cor:var_theta}. We define $\hat{\theta}_{\IVaR}\left(n,T,\alpha\right)$ as the set of optimal $\theta$'s, i.e.
+\begin{equation*}
+    \hat{\theta}_{\IVaR}\left(n,T,\alpha\right) = \argmin_{\theta \in \mathbb{R}} \IVaR_0^{n,T,\alpha}\left( N_T(\theta) \right)~.
+\end{equation*}
+
+\begin{corollary}\label{cor:ivar_theta_constant}
+    Under the constant portfolio allocation strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{align*}
+        \hat{\theta}_{\IVaR}\left(n,T,\alpha\right) = \frac{\mu-r}{\sigma^2} + \frac{1}{\sigma \sqrt{nT}}\sum_{\tau \in \mathbb{T}}  \Phi^{-1} \left( 1 - \alpha\left(\tau,T,n\right) \right)~,
+    \end{align*}
+    when
+    \[
+        R_t = \frac{1}{P(t,T)}~,
+    \]
+    for $t \in \mathbb{T}$, and the optimal proportion is the same if
+    \[
+        R_t = \frac{A_T^{\theta}}{A_t^{\theta}}~,
+    \]
+    for $t \in \mathbb{T}$.
+\end{corollary}
+
+\begin{proof}
+    The proof is similar to Corollary~\ref{cor:var_theta_life_cycle}.
+\end{proof}
+
+\begin{remark}
+    We see that the optimal $\theta$ is given by the sum of the Merton's coefficient and a term depending on the maturity and the number of iterations, as it is the case for the static VaR measure. Furthermore if $n = T$ and $\alpha(t_1,T,T) = \alpha(t_2,T,T)$ for all $t_1,t_2 \in \mathbb{T}$, then
+    \[
+        \hat{\theta}_{\IVaR}\left(T,T,\alpha\right) = \frac{\mu-r}{\sigma^2} + \frac{1}{\sigma} \Phi^{-1} \left(\alpha\left(0,T,T\right) \right)~,
+    \]
+    and the optimal proportion is strictly lower than the Merton's coefficient if
+    \[
+        \alpha\left(0,T,T\right) < 50 ~\%~.
+    \]
+\end{remark}
+
+\subsection{Asymptotic behavior}
+\label{chap:iterated_measures:time_consistency:asymptotic}
+%##############################################################################%
+
+We have the important subsequent result which tells us how the solvency capital behaves with an increasing number of steps. This result is closely linked to~\cite[Theorem 1.10]{KupperSchachermayer2009} where an infinite number of steps is considered, while we start here from a finite number of iterations.
+
+\begin{proposition}
+    If
+    \[
+        \alpha(t_1,T,n) = \alpha(t_2,T,n)
+    \]
+    for all $t_1,t_2 \in \mathbb{T}$ and each $n \in \mathbb{N}$, and if
+    \begin{align*}
+        \lim_{n \rightarrow +\infty} \sqrt{n} \Phi^{-1} \left(1 - \alpha(0,T,n) \right) = - \infty~,
+    \end{align*}
+    then for each $T \in \mathbb{N}$, we have under the constant strategy of Example~\ref{ex:theta_constant},
+    \begin{align*}
+        \lim_{n \rightarrow +\infty} \IVaR_{0}^{n,T,\alpha}\left( N_T(\theta)\right) = L_0~,
+    \end{align*}
+    when
+    \[
+        R_t = \frac{1}{P(t,T)}~,
+    \]
+    for $t \in \mathbb{T}$, and
+    \begin{align*}
+        \lim_{n \rightarrow +\infty} \IVaR_{0}^{n,T,\iota,\alpha}\left( N_T(\theta)\right) = + \infty~,
+    \end{align*}
+    when
+    \[
+        R_t = \frac{A_T^{\theta}}{A_t^{\theta}}~,
+    \]
+    for $t \in \mathbb{T}$. Under the static strategy of Section~\ref{chap:iterated_measures:static_strategy} and for each $T \in \mathbb{N}$, we also have
+    \begin{align*}
+        \lim_{n \rightarrow +\infty} \IVaR_{0}^{n,T,\alpha}\left( N_T(\theta)\right) = L_0 - (1 - \theta) A_0~,
+    \end{align*}
+    when
+    \[
+        R_t = \frac{1}{P(t,T)}~,
+    \]
+    for $t \in \mathbb{T}$.
+\end{proposition}
+
+\begin{remark}
+Under the constant portfolio allocation strategy and if we invest the solvency capital in a zero-coupon bond, we can see that under some conditions on the dynamic confidence function, the solvency capital increases with the number of steps, with a boundary given by the present value of the liability. However, if we invest it in the portfolio, this solvency capital blows up, which expresses the possibility to lose everything by investing the solvency capital in the portfolio. In the subsequent examples we see that these conditions on the dynamic confidence function are quickly verified following a simple generalization of the static risk measure approach.
+\end{remark}
+
+\begin{example}
+    We consider the dynamic confidence function $\alpha_2$ as defined in Example~\ref{ex:dynamic_confidence_function}. We can see that the function
+    \[
+        f(n) = \sqrt{n} \Phi^{-1} \left(1 - \alpha_2(0,T,n) \right)
+    \]
+    is non-increasing and that
+    \begin{align*}
+        \lim_{n \rightarrow +\infty} f(n) = - \infty~.
+    \end{align*}
+    So we are in the case of the previous result.
+\end{example}
+
+\begin{example}\label{ex:ivar}
+    In the context of the example above and if $T = n$ and $\epsilon = 99.5~\%$, then
+    \[
+        \alpha_2(0,T,T) = 99.5~\%~,
+    \]
+    as in the Solvency II regulatory framework where a yearly probability of default of $0.5~\%$ is allowed. We then have $\Phi^{-1} \left(0.5~\% \right) < 0$. If
+    \[
+        R_t = \frac{1}{P(t,T)}~,
+    \]
+    for $t \in \mathbb{T}$, we compute that under the constant strategy of Example~\ref{ex:theta_constant},
+    \[
+        \IVaR_{0}^{T,T,\alpha_2}\left( N_T(\theta)\right) \longrightarrow \lim_{T \rightarrow +\infty} L_T P(0, T)~,
+    \]
+    as $T \rightarrow +\infty$, if
+    \[
+        \theta (\mu - r) - \frac{\theta^2\sigma^2}{2} > \theta \sigma \Phi^{-1} \left(0.5 ~\% \right)~,
+    \]
+    and that under the static strategy of Section~\ref{chap:iterated_measures:static_strategy}
+    \[
+        \IVaR_{0}^{T,T,\alpha_2}\left( N_T(\theta)\right) \longrightarrow \lim_{T \rightarrow +\infty} L_T P(0, T) - (1 - \theta) A_0~,
+    \]
+    as $T \rightarrow +\infty$, if
+    \[
+        \mu - r - \frac{\sigma^2}{2} > \sigma \Phi^{-1} \left(0.5 ~\% \right)~,
+    \]
+    which is the case in the numerical illustration of Section~\ref{chap:iterated_measures:numerical_illustration} bellow where parameters are calibrated on a Belgian market. If $r > r_G$, then
+    \[
+        \lim_{T \rightarrow +\infty} L_T P(0, T) = 0~;
+    \]
+    if $r = r_G$, $L_0 = \pi_0$ for all $T > 0$ and
+    \[
+        \lim_{T \rightarrow +\infty} L_T P(0, T) = \pi_0~;
+    \]
+    and if $r < r_G$, then
+    \[
+        \lim_{T \rightarrow +\infty} L_T P(0, T) = + \infty~.
+    \]
+\end{example}
+
+\subsection{Iterated conditional tail expectation}
+\label{chap:iterated_measures:time_consistency:iterated_cte}
+%##############################################################################%
+
+Following the same idea of Section~\ref{chap:iterated_measures:time_consistency:iterated_var}, we can define the iterated---and then, time consistent---version of the CTE measure.
+
+\begin{definition}
+    The iterated CTE\index{conditional tail expectation!iterated} (ICTE) measure
+    \[
+        \ICTE^{n,T,\alpha} = {\left( \ICTE_{t}^{n,T,\alpha} \right)}_{t \in \mathbb{T}}
+    \]
+    is given by, for $X \in \textnormal{L}^1_T$,
+    \begin{align*}
+        \ICTE_{t_{n-1}}^{n,T,\alpha}(X) = \CTE_{t_{n-1}}^{\alpha\left(t_{n-1}, T, n\right)}(X)~,
+    \end{align*}
+    for the first step, and recursively,
+    \begin{align*}
+        \ICTE_{t_i}^{n,T,\alpha}(X) = \CTE_{t_i}^{\alpha\left(t_i, T, n\right)}\left( - \ICTE_{t_{i + 1}}^{n,T,\alpha}(X)R_{t_{i + 1}} \right)~,
+    \end{align*}
+    for $i \in \{0, \dots , n - 2 \}$.
+\end{definition}
+
+In Proposition~\ref{prop:icte} we compute the solvency capital according to this ICTE measure, under the constant portfolio allocation strategy of Example~\ref{ex:theta_constant}. We again see that the solvency capital under the dynamic measure has the same form as under the static measure. It is the difference between the present value of the liability and a kind of present value of the portfolio under a bad event.
+
+\begin{proposition}\label{prop:icte}
+    We assume that
+    \[
+        R_t = \frac{1}{P(t,T)}~,
+    \]
+    for all $t \in \mathbb{T}$. Let $ t = t_i \in \mathbb{T}$, for $i \in \{0, \dots, n - 1\}$. Under the constant strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{multline*}
+        \ICTE_{t}^{n,T,\alpha}\left( N_T(\theta)\right) = L_{t} - P\left(t,T\right) A^{\theta}_{t} \exp \left[ \left( r + \theta (\mu - r) \right) (T-t) \right] \\
+        \times \prod_{\tau \in \{ t_i, \dots, t_{n - 1}\}} \left[ \frac{\Phi \left( \Phi^{-1} \left(1 - \alpha\left(\tau,T,n\right) \right) - \theta \sigma \sqrt{\frac{T}{n}} \right)}{1 - \alpha\left(\tau,T,n\right)}\right]~.
+    \end{multline*}
+    In particular,
+    \begin{multline}\label{eq:icte}
+        \ICTE_{0}^{n,T,\alpha}\left( N_T(\theta)\right) = L_0 - P\left(0,T\right) A_{0} \exp \left[ \left( r + \theta (\mu - r) \right) T \right] \\
+        \times \prod_{\tau \in \mathbb{T}} \left[ \frac{\Phi \left( \Phi^{-1} \left(1 - \alpha\left(\tau,T,n\right) \right) - \theta \sigma \sqrt{\frac{T}{n}} \right)}{1 - \alpha\left(\tau,T,n\right)}\right]~.
+    \end{multline}
+\end{proposition}
+
+\begin{remark}
+    We only consider the case in which the solvency capital is invested in a zero-coupon bond because the result on the other case gives us less obvious equations but does not change the conclusions of our analysis.
+\end{remark}
+
+\begin{remark}
+    If we consider the case in which
+    \[
+        \alpha(t_1,T,n) = \alpha(t_2,T,n)
+    \]
+    for all $t_1,t_2 \in \mathbb{T}$, then equation~\eqref{eq:icte} becomes
+    \begin{multline*}
+        \ICTE_{0}^{n,T,\iota,\alpha}\left( N_T(\theta)\right) = L_{0} - P\left(0,T\right) A_{0} \exp \left[ \left( r + \theta (\mu - r) \right) T \right] \\
+        \times {\left[ \frac{\Phi \left( \Phi^{-1} \left(1 - \alpha\left(0,T,n\right) \right) - \theta \sigma \sqrt{\frac{T}{n}} \right)}{1 - \alpha\left(0,T,n\right)}\right]}^n~,
+    \end{multline*}
+    which is also closely linked with the result obtained in~\cite[Section 4]{HardyWirch2004}.
+\end{remark}
+
+\section{Solvency II approach}
+\label{chap:iterated_measures:sii}
+%##############################################################################%
+
+In this section we consider the solvency capital given by the Solvency II regulations as if applied also to pension funds. The framework is presented in Section~\ref{chap:static_approach:sii}.
+
+\begin{proposition}\label{prop:sii_constant}
+    Under the constant strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{align*}
+        \SCSII(T,\theta) &= \SCSII \\
+        &= L_0 - P(0,1) A_0 \exp \left[ r + \theta (\mu - r) - \frac{\theta^2  \sigma^2}{2} + \theta \sigma \Phi^{-1} \left(0.5~\% \right) \right]~.
+    \end{align*}
+\end{proposition}
+
+\begin{remark}
+    It is interesting to compare this result with Proposition~\ref{prop:var_constant_strategy}. We clearly see that within the Solvency II regulatory framework, the time horizon of the product is not taken into account on the asset side, except in the case of $t_0 < 1 \leq T$ in Proposition~\ref{prop:var_life_cycle_strategy} under the life cycle strategy. This exposes greatly the company to the short-term equity risk of its portfolio.
+\end{remark}
+
+We are now able to determine the proportion $\hat{\theta}_{\SCSII}\left(T\right)$ invested in the stock which minimizes the solvency capital required, i.e.
+\begin{align*}
+    \hat{\theta}_{\SCSII}\left(T\right) = \argmin_{\theta \in \mathbb{R}} \SCSII(T,\theta)~.
+\end{align*}
+
+\begin{corollary}\label{cor:sii_theta_constant}
+    Under the constant strategy of Example~\ref{ex:theta_constant}, we have
+    \begin{align*}
+        \hat{\theta}_{\SCSII}\left(T\right) = \frac{\mu-r}{\sigma^2} + \frac{1}{\sigma}\Phi^{-1} \left(0.5~\% \right)~.
+    \end{align*}
+\end{corollary}
+
+\begin{remark}
+    It appears clear once more time that the optimal proportion is given as the sum of the Merton's coefficient and a negative term, so the result is strictly less than the Merton's coefficient. We also see that the time horizon has no impact in the determination of the optimal investment strategy of the pension fund, except in the case of $t_0 < 1 \leq T$ in Corollary~\ref{cor:sii_theta}.
+\end{remark}
+
+\section{Numerical illustration}
+\label{chap:iterated_measures:numerical_illustration}
+%##############################################################################%
+
+In this section we illustrate our different measures on a Belgian market. We only consider the case of the life cycle and the constant portfolio allocation strategies as it appears that solvency capital under the static strategy are similar to the dynamic case up to a constant.
+
+We assume that $T \in \{ 1, \dots, 45 \}$ and that
+\[
+    \epsilon = 99.5 ~\%
+\]
+as in the Solvency II regulatory framework. We also suppose that
+\[
+    \theta = 40 ~\%~,
+\]
+which means that $40 ~\%$ of the portfolio is invested in the stock and the other part is invested in the bank account. This level is quite high but does not change the shape of our curves, while it clearly changes the level of the capital. However, it gives clearer figures than 15~\%, for instance.
+
+Concerning the guaranteed rate product, we set the guaranteed rate to be equal to the constant interest rate, i.e.
+\[
+    r_G = r
+\]
+and we assume that the initial unique premium is fixed to one unit of currency, i.e.
+\[
+    \pi_0 = 1~,
+\]
+such that the capital obtained can be seen as a proportion of the initial value of the portfolio.
+
+Regarding the life cycle strategy of Example~\ref{ex:theta_life_cycle}, we assume that $T_0 = 0$. This last assumption means that we consider the two extreme cases as the constant strategy can be seen as a particular case of the life cycle strategy with $T_0 = T$.
+
+\begin{remark}
+    As we have chosen $r_G = r$, we have that
+    \[
+        L_0 = \pi_0 = 1~,
+    \]
+    for all $T > 0$.
+\end{remark}
+
+\begin{table}
+    \centering
+    \caption{Parameters of the GBM obtained by the MLE method with the corresponding standard errors between brackets.}\label{tab:gbm_2}
+    \begin{tabular}{cc}
+        \toprule
+        $\mu$ & $\sigma$ \\
+        \midrule
+        $0.05564$ ($0.03827$) & $0.18415$ ($0.00172$) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+We performed a calibration of the geometric Brownian motion on daily log returns of the Belgian BEL20 index from 2 April 1991 to 31 December 2013 by means of the Maximum Likelihood Estimation (MLE) method (see Table~\ref{tab:gbm_2}). We chose to set the constant interest rate to $1.5~\%$.
+
+We consider the static confidence function $\alpha_1$ as defined in Example~\ref{ex:static_confidence_function}, i.e.
+\begin{align*}
+    \alpha_1(T) = 0.995^T~,
+\end{align*}
+for $ T > 0$, and this corresponds to the maturity approach as presented in Section~\ref{chap:static_approach:maturity}. We also consider its dynamic generalization $\alpha_2$ as defined in Example~\ref{ex:dynamic_confidence_function}, i.e.
+\begin{align*}
+    \alpha_2(t,T,n) = 0.995^{\frac{T}{n}}~,
+\end{align*}
+for all $t \geq 0$ and $T, n \in \mathbb{N}$. In particular we consider the case of $n = T$, i.e.\@ a yearly iteration.
+
+In Section~\ref{chap:iterated_measures:numerical_illustration:solvency_capital} we study the solvency capital required according to the static and iterated risk measures and in Section~\ref{chap:iterated_measures:numerical_illustration:optimal_investment} we determine the initial proportion invested in the stock which minimizes the initial solvency capital required.
+
+\subsection{Solvency capital analysis}
+\label{chap:iterated_measures:numerical_illustration:solvency_capital}
+%##############################################################################%
+
+\begin{figure}[t]
+    \centering
+    \input{\dir/sc_life_cycle.tikz}%
+    \caption{Solvency capital under SII (dotted line), with the static VaR (solid line) and with the iterated VaR (dashed line) for the life cycle strategy.}\label{fig:sc_life_cycle}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \input{\dir/sc_constant.tikz}%
+    \caption{Solvency capital under SII (dotted line), with the static VaR (solid line) and with the iterated VaR (dashed line) for the constant allocation strategy.}\label{fig:sc_constant}
+\end{figure}
+
+In Figure~\ref{fig:sc_life_cycle} we can see the level of the solvency capital required under the life cycle strategy and Figure~\ref{fig:sc_constant} shows it under the constant allocation strategy.
+
+We clearly see that the maturity of the product does not impact the Solvency II capital. It is a consequence of Proposition~\ref{prop:sii} with $T_0 = 0$, for the life cycle strategy and Proposition~\ref{prop:sii_constant} for the constant strategy. However we see that under the static VaR measure, this level is slightly higher for short maturities and displays a decreasing trend for long maturities, as it has been observed in Section~\ref{chap:static_approach:equity_risk}.
+
+As expected we see that the solvency capital level under the IVaR measure significantly increases with the time horizon and converges towards the present value of the liability, i.e.\@ towards $L_0 = 1$. This is a consequence of Example~\ref{ex:ivar} under the constant strategy, but we also see that we have this result in our case under the life cycle strategy.
+
+\subsection{Optimal investment analysis}
+\label{chap:iterated_measures:numerical_illustration:optimal_investment}
+%##############################################################################%
+
+\begin{figure}[t]
+    \centering
+    \input{\dir/theta_life_cycle.tikz}%
+    \caption{Optimal proportion invested in the stock under SII (circles), with the static VaR (dashed line) and with the iterated VaR (solid line) for the life cycle strategy.}\label{fig:theta_life_cycle}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \input{\dir/theta_constant.tikz}%
+    \caption{Optimal proportion invested in the stock under SII (circles), with the static VaR (dashed line) and with the iterated VaR (solid line) for the constant allocation strategy.}\label{fig:theta_constant}
+\end{figure}
+
+We now consider the optimal investment strategy in the stock to take on in order to minimize the initial solvency capital. In Figure~\ref{fig:theta_life_cycle} we consider the case of the life cycle strategy and Figure~\ref{fig:theta_constant} illustrates the case of the constant strategy. We assume here that short selling is not allowed anymore. This means that $\theta \in [0,1]$.% Due to the proof of corollary~\ref{cor:var_theta_life_cycle}, we see that the problem of finding the optimal $\hat{\theta}$ is equivalent to the problem of looking for the maximum of a second degree equation, and the optimal proportion if short selling is not allowed is simply given by $$ \min \left( \max \left( \hat{\theta} ;0 \right) ;1\right). $$
+
+We see that under both strategies, the time horizon of the product does not impact the level of the optimal $\theta$ under the Solvency II or even regarding the IVaR measure, since the dotted and dashed lines are constant at $0$. However in the static case, we observe that the optimal proportion increases with the maturity. In both cases the optimal level equals about 50~\% for a maturity of 45 years. This means that for both strategies, the static measure we consider impels the life insurer or pension fund to invest 50~\% of the portfolio in the stock in order to minimize the solvency capital for a time horizon of 45 years.
+
+\section{Conclusion}
+\label{chap:iterated_measures:conclusion}
+%##############################################################################%
+
+In this chapter we considered a Black-Scholes-Merton market composed of a bank account and a stock. The life insurer or pension fund built a portfolio in it and different investment strategies have been considered, such as life cycle or constant allocation strategies. The company offers a fixed guaranteed rate product over a certain time horizon, which could correspond to a Defined Contribution pension scheme with a maturity guarantee.
+
+The purpose of this chapter was to consider different ways in order to determine the solvency capital required and to study the impact of the time horizon of the product on the solvency capital level. In the first part we considered static risk measures while the second we dealt with iterated risk measures. We also compared our results to the case of an application of the Solvency II regulatory framework.
+
+It appeared clear that the solvency capital required under Solvency II does not take into account the maturity of the product. The Solvency II regulatory framework imposes about the same level for either a 1-year or a 45-year product. However the solvency capital given by the static risk measure we introduced is more conservative than Solvency II for short maturities while it is smaller for long-term products. We also observed that the static risk measure gives incentives to invest in the stock. Under our settings, the optimal proportion of the portfolio invested in the stock, which minimizes the solvency capital, increases with the maturity and equals about 50~\% for long time horizon.
+
+Regarding dynamic risk measures, we consider the class of measures which satisfy the time consistent property. A useful method to obtain a time consistent measure is to consider a backward iterations scheme. Nevertheless we saw that a naive iteration of classic static risk measures might not be a realistic or relevant way to determine the solvency capital. In our framework this solvency capital becomes unreasonable, since it either converges towards the present value of the liability or even blows up. Then attention must be paid to the confidence level we consider in such an iteration. A solution might be to consider a composition of different conditional risk measures within this iteration scheme; this is the topic of Chapter~\ref{chap:composition}.

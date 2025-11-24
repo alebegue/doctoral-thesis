@@ -1,0 +1,60 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{misc}[2016/04/06 Miscellaneous Package]
+
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+
+\DeclareMathOperator{\essinf}{ess\,inf}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\DeclareMathOperator{\VaR}{VaR}
+\DeclareMathOperator{\TVaR}{TVaR}
+\DeclareMathOperator{\CTE}{CTE}
+\DeclareMathOperator{\ES}{ES}
+
+\DeclareMathOperator{\SCRSII}{SCR^{SII}}
+\DeclareMathOperator{\SCSII}{SC^{SII}}
+
+\DeclareMathOperator{\SCRMat}{SCR^{mat}}
+\DeclareMathOperator{\SCMat}{SC^{mat}}
+
+\DeclareMathOperator{\SCRRuin}{SCR^{ruin}}
+\DeclareMathOperator{\SCRuin}{SC^{ruin}}
+
+\DeclareMathOperator{\SCRSIIZCLB}{SCR^{SII}_{ZCLB}}
+\DeclareMathOperator{\SCSIIZCLB}{SC^{SII}_{ZCLB}}
+
+\DeclareMathOperator{\SCRMatZCLB}{SCR^{mat}_{ZCLB}}
+\DeclareMathOperator{\SCMatZCLB}{SC^{mat}_{ZCLB}}
+
+\DeclareMathOperator{\SCRRuinZCLB}{SCR^{ruin}_{ZCLB}}
+\DeclareMathOperator{\SCRuinZCLB}{SC^{ruin}_{ZCLB}}
+
+\DeclareMathOperator{\IVaR}{IVaR}
+\DeclareMathOperator{\ITVaR}{ITVaR}
+\DeclareMathOperator{\ICTE}{ICTE}
+
+\DeclareMathOperator{\EVaR}{EVaR}
+\DeclareMathOperator{\ETVaR}{ETVaR}
+
+\DeclareMathOperator{\E}{E}
+
+\def\actuarial#1{%
+  \vbox{
+    \offinterlineskip%
+    \tabskip=0pt
+    \mathsurround=0pt
+    \halign{##&\vrule##\cr%
+      \noalign{\hrule}%
+      &height 1pt\cr%
+      $\scriptstyle#1$&\cr%
+    }%
+  }%
+}
+
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newcommand{\balpha}{\bm{\alpha}}
+
+\endinput

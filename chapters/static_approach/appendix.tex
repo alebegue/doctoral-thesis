@@ -1,0 +1,78 @@
+% !TEX root = ../../main.tex
+\chapter{Appendix of Chapter~\ref{chap:static_approach}}
+\label{app:static_approach}
+%##############################################################################%
+
+\section{A useful lemma}
+\label{chap:static_approach:appendix_lemma}
+%##############################################################################%
+
+\begin{lemma}\label{lem:conditional_expectation}
+    Let $X,Y \in \textnormal{L}^1$ and $\mathscr{G} \subseteq \mathscr{F}$ be a $\sigma$-algebra such that $X$ is independent of $ \mathscr{G}$ and $Y$ is $\mathscr{G}$-measurable. Then, for every $\mathscr{B}(\mathbb{R}^2)$-measurable bounded (or non-negative) function
+    \[
+        h~:~\mathbb{R}^2 \longrightarrow \mathbb{R}~,
+    \]
+    we have that
+    \[
+        \mathbb{E} \left[ h(X,Y) \vert \mathscr{G} \right] = g(Y)~,
+    \]
+    where $\mathscr{B}(\mathbb{R}^2)$ is the Borel $\sigma$-algebra on $\mathbb{R}^2$ and
+    \[
+        g(y) = \mathbb{E} \left[ h(X,y) \right]~,
+    \]
+    for $y \in \mathbb{R}$.
+\end{lemma}
+
+\begin{proof}
+    See~\cite[Lemma A.108]{Pascucci2011} for a proof of this result.
+\end{proof}
+
+\section{Sensitivity analysis}
+\label{chap:static_approach:appendix_sensitivity}
+%##############################################################################%
+
+Figure~\ref{fig:sc_equity_risk_sensitivity} gives the solvency capital under the equity model with $\mu_S = 0.03$ or $\mu_S = 0.09$. It should be compared with Figure~\ref{fig:sc_equity_risk}.
+
+We clearly see that the shape of the curves is very similar, displaying a constant trend for the SC under SII, or an increasing trend followed by a decreasing trend for the SC at maturity and at ruin. However, as expended since we have changed the level of the market return, the proportion of the solvency capital is different. It is higher when the market return is smaller, while it is lower otherwise.
+
+\section{Proof of Proposition~\ref{prop:sc_mat_non_gaussian}}
+\label{chap:static_approach:appendix_proof}
+%##############################################################################%
+
+From Definition~\ref{def:sc_mat} and the cash invariance of the VaR, we compute that
+\begin{align*}
+    \VaR^{0.995^T}\left(A_T - L_T\right) &= L_T P(0, T) + \VaR^{0.995^T}\left(A_T\right) \\
+    &= L_0 - q_{A_T P(0, T)}^+\left(1 - 0.995^T\right)~.
+\end{align*}
+We then have that, for $y \in \mathbb{R}$,
+\begin{align*}
+    \mathbb{P} \left[ A_T P(0,T) \leq y \right] &= \mathbb{E} \left[ \chi_{\left \{A_T P(0,T) \leq y \right \} } \right]\\
+    &= \mathbb{E} \left[ \mathbb{E} \left[ \left. \chi_{\left \{A_T P(0,T) \leq y \right \} } \right\vert \mathscr{F}_T^X \right] \right] \\
+    &= \mathbb{E} \left[ \mathbb{E} \left[ \left. \chi_{\left \{\ln A_T \leq \ln \frac{y}{P(0,T)} \right \} } \right\vert \mathscr{F}_T^X \right] \right] \\
+    &= \mathbb{E} \left[ \mathbb{E} \left[ \left. \chi_{\left \{Z \leq \frac{\ln \frac{y}{P(0,T)} - m_T^A\left(\mathscr{T}(T)\right)}{s_T^A\left(\mathscr{T}(T)\right)} \right \} } \right\vert \mathscr{F}_T^X \right] \right]~,
+\end{align*}
+from equation~\eqref{eq:mmgbm_ind}, with $Z$ a standard normal r.v.~independent of $\mathscr{F}_T^X$ and $y > 0$. According to Lemma~\ref{lem:conditional_expectation} with $X = Z$,
+\begin{align*}
+    Y = \frac{\ln \frac{y}{P(0,T)} - m_T^A\left(\mathscr{T}(T)\right)}{s_T^A\left(\mathscr{T}(T)\right)}~,
+\end{align*}
+and
+\[
+    h(x,y) = \chi_{\{x\leq y\}}~,
+\]
+for $x,y \in \mathbb{R}$, where $\chi$ stands for the indicator function, we find that
+\begin{align*}
+    & \mathbb{P} \left[ A_T P(0,T) \leq y \right] \\
+    &\qquad = \mathbb{E} \left[ \Phi \left( \frac{\ln \frac{y}{P(0,T)} - m_T^A\left(\mathscr{T}(T)\right)}{s_T^A\left(\mathscr{T}(T)\right)} \right) \right] \\
+    &\qquad = \sum_{i \in \mathbb{S}} \mathbb{P} [ X_0 = i] \int_{\mathbb{T}(T)} \Phi \left( \frac{ \ln \left(\frac{y}{P(0,T)} \right) - m_T^A(\tau)}{s_T^A(\tau)} \right) \phi_i(T, \tau) \diff \tau ~.
+\end{align*}
+
+\begin{figure}[t]
+    \input{\dir/sc_equity_risk_sensitivity.tikz}%
+    \caption{Solvency capital with the equity model with $\mu_S = 0.03$ (black) and $\mu_S = 0.09$ (grey) in proportion of the initial value of the portfolio under SII (dotted line), at maturity (dashed line) and at ruin (solid line).}\label{fig:sc_equity_risk_sensitivity}
+\end{figure}
+
+Due to the continuity of $\Phi$, we finally find that $q_{A_T P(0, T)}^+\left(1 - 0.995^T\right)$ is solution of
+\begin{multline*}
+    \sum_{i \in \mathbb{S}} \mathbb{P} [ X_0 = i] \int_{\mathbb{T}(T)} \Phi \left( \frac{ \ln \left(\frac{y}{P(0,T)} \right) - m_T^A(\tau)}{s_T^A(\tau)} \right) \phi_i(T, \tau) \diff \tau = 1 - 0.995^T~,
+\end{multline*}
+in terms of $y > 0$, and the proof is complete.

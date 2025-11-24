@@ -1,0 +1,723 @@
+% !TEX root = ../../main.tex
+\chapter{Composition of conditional risk measures}
+\label{chap:composition}
+%##############################################################################%
+
+An important drawback of the classic static risk measures is that they do not take into account the \emph{information} disclosed through time. These measures only consider the end-points of the time-period. If we deal with liabilities with a maturity of one year, then these risk measures are adapted as we could argue that we work with a time horizon equal to the accounting horizon. However, we consider here pension liabilities which are products with long-term horizons, and this information could be meaningful in the computation of the solvency capital, especially on a yearly basis as it is the case for accounting purposes.
+That is why we consider dynamic risk measures as already studied in Section~\ref{chap:iterated_measures:dynamic}. The information is modeled by a filtration and this filtration is incorporated in the computation of the capital each year.
+
+A first example of a dynamic risk measure could be the recalculated version of the static risk measures, see for instance Section~\ref{chap:iterated_measures:dynamic:some_examples} for the recalculated value at risk (VaR) and conditional tail expectation (CTE). We could for instance recalculate the solvency capital each year according to a static risk measure by incorporating the information available at that time. However this approach only incorporates past information and for well-known measures such as the VaR or tail VaR (TVaR) measures, this could lead to \emph{time inconsistency}, i.e.\@ we could reject today a position which would be accepted tomorrow. Therefore, we require a particularly useful property for dynamic risk measures which is called \emph{time consistency}.
+This property is presented in Section~\ref{chap:iterated_measures:time_consistency} and tells us that if we prefer a position tomorrow in almost every state of the world, then we already prefer it today. It is well known that the recalculated version of the VaR and TVaR measures are not time consistent (see~\cite{ArtznerDelbaenEberHeathKu2007} and~\cite{CheriditoStadje2009}).
+
+It has been proved that a time consistent dynamic risk measure is closely linked to a backward iteration scheme (see Lemma~\ref{lem:dynamic_programming_principle} or~\cite{FoellmerSchied2011}). We then consider this property to construct time consistent risk measures through the iteration of conditional risk measures, as described in Corollary~\ref{cor:dynamic_programming_principle}.
+
+This approach has been considered for the determination of solvency capital of life insurance products in~\cite{Devolder2011},~\cite{DevolderLebegue2016a} and~\cite{HardyWirch2004}. Nevertheless it appears that the solvency capital obtained can become unreasonable if we do not take care of the confidence level of each conditional VaR and TVaR measures involved in the iteration scheme (see Chapter~\ref{chap:iterated_measures} for more details). This is linked to a result obtained in~\cite{KupperSchachermayer2009} which tells us that---under certain hypotheses---if we consider a great number of iterations, the risk measure obtained is close to either the conditional expectation of the risk or its essential supremum.
+
+In order to overcome this difficulty, we consider iterations of different conditional risk measures with a yearly time-step fitting the accounting point of view. We also build these measures in such a way that they are \emph{coherent} with the Solvency II or Swiss Solvency Test regulatory frameworks, meaning that, for the last year of the product, the measures we introduce here correspond to the one used in these regulatory frameworks.
+
+The chapter is organized as follows. We set the mathematical framework in Section~\ref{chap:composition:framework}. Then we motivate time consistency in Section~\ref{chap:composition:time_consistency} and present some \emph{compositions} of conditional risk measures in order to determine the solvency capital in Section~\ref{chap:composition:composition}. Finally in Section~\ref{chap:composition:application} we give a numerical illustration.
+
+\section{Framework}
+\label{chap:composition:framework}
+%##############################################################################%
+
+Let $W$ be a standard Brownian motion on the complete atomless probability space $\left( \Omega, \mathscr{F}, \mathbb{P} \right)$. We consider its completed natural filtration
+\[
+    \mathbb{F} = {\left( \mathscr{F}_t \right)}_{t \geq 0}~.
+\]
+
+We recall that
+\[
+    \textnormal{L}^1 = \textnormal{L}^1(\Omega, \mathscr{F}, \mathbb{P})
+\]
+is the space of all real-valued $\mathscr{F}$-measurable r.v.'s $X$ such that
+\[
+    \mathbb{E}[|X|] < + \infty~,
+\]
+where two r.v.'s are identified if they coincide $\mathbb{P}$-a.s. We consider an equivalence class $X \in \textnormal{L}^1$ as a r.v.\@ (see Section~\ref{chap:static_approach:risk_measures}).
+
+We also fix a positive integer $T > 0$ and
+\[
+    \mathbb{T} = \{0, 1, \dots, T - 1 \} ~,
+\]
+which corresponds to $ n = T$ and $t_i = i$, for $i \in \{0, 1, \dots , T - 1\}$ in Section~\ref{chap:iterated_measures:dynamic}. This corresponds to a yearly basis for the computation of the solvency capital by means of iterated measures as introduced in Chapter~\ref{chap:iterated_measures}. We recall that, for $t \in \mathbb{T} \cup \{T\}$, we define
+\[
+    \textnormal{L}_t^1 = \textnormal{L}^1(\Omega, \mathscr{F}_t, \mathbb{P})
+\]
+as the subspace of $\textnormal{L}^1(\Omega, \mathscr{F}, \mathbb{P})$ of $\mathscr{F}_t$-measurable r.v.'s, and we identify $\textnormal{L}_0^1$ with the set of all real numbers $\mathbb{R}$. We also fix a sequence ${\left(R_t\right)}_{t \in \mathbb{T}}$ of reference instruments.
+
+\section{Time consistency}
+\label{chap:composition:time_consistency}
+%##############################################################################%
+
+As presented in Section~\ref{chap:iterated_measures:time_consistency}, a time consistent dynamic risk measure tells us that if we prefer a position tomorrow, in almost all states of nature, then we already prefer it today.
+
+\begin{example}\label{ex:time_consistency}
+    In order to understand why this property is important, in particular in the field of a pension liability, we consider two r.v.'s $X$ and $Y$ described in Figure~\ref{fig:x_y}. While in Section~\ref{chap:composition:framework} we consider an atomless probability space, we set here for the purpose of the example, a discrete probability space $( \Omega, \mathscr{F}, \mathbb{P} )$. The set of states of nature $\Omega$ is given by
+    \[
+        \Omega = \{ \omega_1, \omega_2, \omega_3, \omega_4 \}~,
+    \]
+    with the $\sigma$-algebra $\mathscr{F}$ given by
+    \[
+        \mathscr{F} = \mathscr{P} (\Omega)~,
+    \]
+    and a probability measure $\mathbb{P}$ given by
+    \begin{align*}
+        \mathbb{P}[ \{ \omega_1 \} ] &= 0.01 \times 0.01 = 0.0001\\
+        \mathbb{P}[ \{ \omega_2 \} ] &= 0.01 \times 0.99 = 0.0099\\
+        \mathbb{P}[ \{ \omega_3 \} ] &= 0.99 \times 0.01 = 0.0099\\
+        \mathbb{P}[ \{ \omega_4 \} ] &= 0.99 \times 0.99 = 0.9801~.
+    \end{align*}
+    We consider two periods, i.e.\@ we set $T = 2$. We then define a filtration $\mathbb{F} = {\left( \mathscr{F}_t \right)}_{t \in \{0, 1, 2\}}$ with
+    \begin{align*}
+        \mathscr{F}_0 &= \{\emptyset, \Omega \} \\
+        \mathscr{F}_1 &= \sigma \left(\{\omega_1, \omega_2\}, \{\omega_3, \omega_4\}\right)\\
+        \mathscr{F}_2 &= \mathscr{F}~.
+    \end{align*}
+    This filtration means that at time $t = 1$, we know if we are at node $\{\omega_1, \omega_2\}$ or $\{\omega_3, \omega_4\}$, i.e.\@ at time $t = 1$ we know that two scenarios are possible, either $\omega_1$ and $\omega_2$ or $\omega_3$ and $\omega_4$. We also compute that
+    \begin{align*}
+        \mathbb{P}[ \{ \omega_1 \} \vert \{\omega_1, \omega_2\} ] &= 0.01\\
+        \mathbb{P}[ \{ \omega_2 \} \vert \{\omega_1, \omega_2\} ] &= 0.99\\
+        \mathbb{P}[ \{ \omega_3 \} \vert \{\omega_3, \omega_4\} ] &= 0.01\\
+        \mathbb{P}[ \{ \omega_4 \} \vert \{\omega_3, \omega_4\} ] &= 0.99~.
+    \end{align*}
+    We see $X$ and $Y$ as two possible outcomes (strategies) for our life insurer or pension fund at time $T = 2$. For instance, if we follow the strategy of $X$, we see that at time $t = 1$, if we are at node $\{\omega_1, \omega_2\}$, the probability of facing a loss of $250$ is $1 ~\%$. We emphasize that when $X$ or $Y$ are positive, the company faces a profit, while it faces loss when $X$ or $Y$ are negative. That is why the amount of the loss is $250$, while $X$ takes as value $-250$. We assume here that $R_0 = R_1 = 1$, so that we neglect the time value of money for this example.
+
+    % Set the overall layout of the tree
+    \tikzstyle{level 1}=[level distance=3cm, sibling distance=3cm]
+    \tikzstyle{level 2}=[level distance=4cm, sibling distance=1.5cm]
+
+    % Define styles for bags and leafs
+    \tikzstyle{bag} = [text centered]
+    \tikzstyle{end} = [text centered]
+
+    \begin{figure}
+        \centering
+        \begin{tikzpicture}[grow=right, sloped]
+            \node[bag] {$\Omega$}
+            child {
+            node[bag] {$\{\omega_3, \omega_4\}$}
+            child {
+            node[end] {\begin{tabular}{P{.75cm}P{.75cm}P{.75cm}} $5$ & $-5$ & $\omega_4$ \end{tabular}}
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[end] {\begin{tabular}{P{.75cm}P{.75cm}P{.75cm}} $-150$ & $25$ & $\omega_3$ \end{tabular}}
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            }
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[bag] {$\{\omega_1, \omega_2\}$}
+            child {
+            node[end] {\begin{tabular}{P{.75cm}P{.75cm}P{.75cm}} $-10$ & $-50$ & $\omega_2$ \end{tabular}}
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[end, label = {\begin{tabular}{P{.75cm}P{.75cm}P{.75cm}} $X$ & $Y$ & $\Omega$\\ \hline \end{tabular}}] {\begin{tabular}{P{.75cm}P{.75cm}P{.75cm}} $-250$ & $-500$ & $\omega_1$ \end{tabular}}
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            }
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            };
+        \end{tikzpicture}
+        \caption{Distributions of $X$ and $Y$ (Example~\ref{ex:time_consistency}).}\label{fig:x_y}
+    \end{figure}
+
+    We consider the VaR measure with a level of 99~\% in order to make a choice between $X$ and $Y$. We first compute the VaR measure with a confidence level of 99~\% at time $t = 0$ (see Definition~\ref{def:var}),
+    \begin{align*}
+        \VaR_0^{0.99} (X) &= - \inf \left \{ x \in \mathbb{R} : \mathbb{P} \left[ X \leq x \right] > 0.01 \right \} \\
+        &= 10~,
+    \end{align*}
+    and
+    \begin{align*}
+        \VaR_0^{0.99} (Y) = 5~,
+    \end{align*}
+    which means that at time $t = 0$, we prefer $Y$ over $X$, because
+    \begin{align*}
+        \VaR_0^{0.99} (X) > \VaR_0^{0.99} (Y)~.
+    \end{align*}
+
+    % Set the overall layout of the tree
+    \tikzstyle{level 1}=[level distance=3cm, sibling distance=1.5cm]
+
+    \begin{figure}
+        \begin{tikzpicture}[grow=right, sloped]
+            \node[bag] {$10$}
+            child {
+            node[bag] {$-5$}
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[bag] {$10$}
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            };
+            %\draw [red] (current bounding box.south west) rectangle (current bounding box.north east);
+        \end{tikzpicture}%
+        \hfill%
+        \begin{tikzpicture}[grow=right, sloped]
+            \node[bag] {$5$}
+            child {
+            node[bag] {$5$}
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[bag] {$50$}
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            };
+            %\draw [red] (current bounding box.south west) rectangle (current bounding box.north east);
+        \end{tikzpicture}%
+        \caption{Evolution of the VaR at time $t = 0$ and $1$ (Example~\ref{ex:time_consistency}). Left: Evolution of $X$. Right: Evolution of $Y$.}\label{fig:var_x_y}
+    \end{figure}
+
+    However, at time $t = 1$, we compute that, if we are at node $\{\omega_1, \omega_2\}$,
+    \begin{align*}
+        \left. \VaR_1^{0.99}(X) \right\vert \{\omega_1, \omega_2\} &= - \inf \left \{ x \in \mathbb{R} : \mathbb{P} \left[ X \leq x \vert \{\omega_1, \omega_2\} \right] > 0.01 \right \} \\
+        &= 10~,
+    \end{align*}
+    and
+    \begin{align*}
+        \left. \VaR_1^{0.99}(Y) \right\vert \{\omega_1, \omega_2\} = 50 ~;
+    \end{align*}
+    and, at node $\{\omega_3, \omega_4\}$,
+    \begin{align*}
+        \left. \VaR_1^{0.99}(X) \right\vert \{\omega_3, \omega_4\} &= - \inf \left \{ x \in \mathbb{R} : \mathbb{P} \left[ X \leq x \vert \{\omega_3, \omega_4\} \right] > 0.01 \right \} \\
+        &= -5~,
+    \end{align*}
+    and
+    \begin{align*}
+        \left. \VaR_1^{0.99}(Y) \right\vert \{\omega_3, \omega_4\} &= 5~,
+    \end{align*}
+    which means that at time $t=1$ we now prefer $X$ over $Y$, because
+    \[
+        \VaR_1^{0.99}(X) < \VaR_1^{0.99}(Y)~,
+    \]
+    while we chose $Y$ at time $t=0$ (see Figure~\ref{fig:var_x_y} for a summary). It is clear that at time $t=1$, the strategy $Y$ appears riskier than strategy $X$. If the dynamic (recalculated) version of the VaR measure was time consistent, we would not have faced such an inconsistent behavior over time. That is why we believe that a time consistent measure is needed. For instance, let's consider the conditional expectation. We compute that
+    \begin{align*}
+        \E_0 (-X) = \mathbb{E} [-X] = -3.29 < 5.2 = \E_0 (-Y)~,
+    \end{align*}
+    so that we prefer $X$ over $Y$ at time $t = 0$. Then, at time $t = 1$, we compute that
+    \begin{align*}
+        \left. \E_1(X) \right\vert \{\omega_1, \omega_2\} = \mathbb{E} \left.\left[ -X \right\vert \{\omega_1, \omega_2\} \right] = 12.4 < 54.5 = \left. \E_1(Y) \right\vert \{\omega_1, \omega_2\}~,
+    \end{align*}
+    and
+    \begin{align*}
+        \left. \E_1(X) \right\vert \{\omega_3, \omega_4\} = -3.45 < 4.7 = \left. \E_1(Y) \right\vert \{\omega_3, \omega_4\}~,
+    \end{align*}
+    which means that at time $t = 1$, we still prefer $X$ over $Y$ (see Figure~\ref{fig:expect_x_y} for a summary). According to this measure, the choice of $X$ is constant over time, because this measure is time consistent.
+
+    % Set the overall layout of the tree
+    \tikzstyle{level 1}=[level distance=3cm, sibling distance=1.5cm]
+
+    \begin{figure}
+        \begin{tikzpicture}[grow=right, sloped]
+            \node[bag] {$-3.29$}
+            child {
+            node[bag] {$-3.45$}
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[bag] {$12.4$}
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            };
+            %\draw [red] (current bounding box.south west) rectangle (current bounding box.north east);
+        \end{tikzpicture}%
+        \hfill%
+        \begin{tikzpicture}[grow=right, sloped]
+            \node[bag] {$5.2$}
+            child {
+            node[bag] {$4.7$}
+            edge from parent
+            node[above] {}
+            node[below] {$0.99$}
+            }
+            child {
+            node[bag] {$54.5$}
+            edge from parent
+            node[above] {$0.01$}
+            node[below] {}
+            };
+            %\draw [red] (current bounding box.south west) rectangle (current bounding box.north east);
+        \end{tikzpicture}%
+        \caption{Evolution of the expectation at time $t= 0$ and $1$  (Example~\ref{ex:time_consistency}). Left: Evolution of $X$. Right: Evolution of $Y$.}\label{fig:expect_x_y}
+    \end{figure}
+
+    We also refer to~\cite{HardyWirch2004} for an other example and~\cite{CheriditoStadje2009} for an example with an atomless probability space.
+
+\end{example}
+
+In Section~\ref{chap:iterated_measures:time_consistency} we saw that a time consistent risk measure can be computed following a backward iteration scheme. Furthermore this scheme also allows us to construct a time consistent risk measure following a dynamic programming principle. This is formalized in Corollary~\ref{cor:dynamic_programming_principle} recalled below. Section~\ref{chap:composition:composition} aims at designing suitable time consistent risk measures by means of this result.
+
+\begin{corollary}\label{cor:iterated}
+    Let $\gamma$ be a dynamic risk measure on $\textnormal{L}_T^1$ which is not necessarily time consistent. Then the dynamic risk measure $\rho$ on $\textnormal{L}_T^1$ defined by
+    \[
+        \rho_{T-1} (X) = \gamma_{T-1} (X)~,
+    \]
+    and
+    \[
+        \rho_{t} (X) = \gamma_{t} \left( - \rho_{t+1} (X) R_{t+1} \right)~,
+    \]
+    for all $t \in \{ 0, 1, \dots , n - 2\}$, is time consistent. Furthermore if $\gamma$ is convex (resp.\@ coherent), then $\rho$ is also convex (resp.\@ coherent).
+\end{corollary}
+
+\section{Compositions of conditional risk measures}
+\label{chap:composition:composition}
+%##############################################################################%
+
+While classic static risk measures have been considered to determine the solvency capital of a financial institution (see Chapters~\ref{chap:static_approach} and~\ref{chap:iterated_measures}, or~\cite{FoellmerSchied2011}), we would like to consider now dynamic risk measures, and more precisely, time consistent dynamic risk measures in order to determine the solvency capital of a life insurer or pension fund. A first study of this approach can be found in~\cite{Devolder2011},~\cite{DevolderLebegue2016a} and~\cite{HardyWirch2004} where they consider iterated versions of the conditional VaR or TVaR measures. However it appears clear that the level of the solvency capital are unreasonable since it is about equal to the present value of the liability for long maturities in some cases.
+
+This observation is related to~\cite[Theorem 1.10]{KupperSchachermayer2009}. Following this result, they assume a certain class of dynamic risk measures, i.e.\@ \emph{law-invariant}, and a great number of iterations, i.e.\@ they consider $\mathbb{T} = \mathbb{N}$ which means that a countably infinite number of steps is considered. Then, under these hypotheses, the dynamic risk measure obtained is given by a sequence of conditional entropic risk measures. In particular, if the dynamic measure is assumed coherent, then the solvency capital would be given by either the expected value of the net value or its largest possible value---its essential supremum.
+
+The difference between the approach of~\cite[Theorem 1.10]{KupperSchachermayer2009} and the one we present here lies in the number of iterations. We consider here $T$ iterations, i.e.\@ a finite number of steps $t \in \mathbb{T}$ (see Corollary~\ref{cor:iterated}), while in~\cite[Theorem 1.10]{KupperSchachermayer2009} they consider an infinite (but still countable) number of iterations, i.e.\@ $t \in \mathbb{N}$. However depending on the choice of the dynamic risk measure and on the net value considered, a great number of iterations $T$ could converge towards~\cite[Theorem 1.10]{KupperSchachermayer2009}, which is the case in~\cite{Devolder2011},~\cite{DevolderLebegue2016a} and~\cite{HardyWirch2004}.
+
+The idea behind this section is to consider a yearly basis for the computation of the solvency capital and to be careful of the confidence level considered within each iteration. If we reduce the time-step (for instance with a weekly or daily basis---without considering its practicability), then we will tend toward the previous observation because, due to the long-term characteristic of our pension products (typically 45 years), we would obtain a great number of iterations (about 2340 with a weekly-step over 45 years). This yearly time-step is based on an accounting point of view and allows us to develop some time consistent risk measures which could fit the Solvency II or Swiss Solvency Test regulatory frameworks in the last year of the product.
+
+In Section~\ref{chap:composition:composition:var} we consider a composition of conditional VaR measures, while in Section~\ref{chap:composition:composition:tvar} we consider the case with conditional TVaR measures. Finally in Section~\ref{chap:composition:composition:expect} we construct a time consistent measure from a composition of either a conditional VaR measure or a conditional TVaR measure, and conditional expectations.
+
+\subsection{Composition of VaR's}
+\label{chap:composition:composition:var}
+%##############################################################################%
+
+Let $\balpha \in {(0,1)}^T$, i.e.\@
+\[
+    \balpha = \left( \alpha_1, \dots, \alpha_T \right)~,
+\]
+with $\alpha_i \in (0,1)$ for $ 1 \leq i \leq T$. We define an iterated VaR measure accordingly, which is a kind of \emph{composition} of different risk measures---due to the different confidence levels considered for each iteration. The definition below is similar to Definition~\ref{def:ivar_iterated_measures}.
+
+\begin{definition}\label{def:ivar}
+    Let $\balpha \in {(0,1)}^T$. The iterated VaR\index{value at risk!iterated} (IVaR) measure on $\textnormal{L}_T^1$ is given by, for $X \in \textnormal{L}_T^1$,
+    \begin{align*}
+        \IVaR_{T-1}^{\balpha} (X) = \VaR_{T-1}^{\alpha_1} (X)~,
+    \end{align*}
+    and
+    \begin{align*}
+        \IVaR_{t}^{\balpha} (X) = \VaR_{t}^{\alpha_{T-t}} \left( - \IVaR_{t + 1}^{\balpha} (X) R_{t + 1} \right)~,
+    \end{align*}
+    for $t \in \mathbb{T}$, $t \neq T - 1$.
+\end{definition}
+
+\begin{remark}
+    It is clear that this measure is a dynamic risk measure which is time consistent, because the sequence
+    \[
+        {\left( \VaR_{t}^{\alpha_{T-t}} \right)}_{t \in \mathbb{T}}
+    \]
+    defines a dynamic risk measure and Corollary~\ref{cor:iterated} allows us to conclude.
+\end{remark}
+
+\begin{remark}
+    For a $\alpha \in (0,1)$ and $\alpha_i = \alpha$, for all $ 1 \leq i \leq T$, this case has been considered in Chapter~\ref{chap:iterated_measures},~\cite{CheriditoStadje2009} and~\cite{DevolderLebegue2016a}. However it appears in~Chapter~\ref{chap:iterated_measures} that this dynamic measure might give unreasonable values for the solvency capital. This is due to~\cite[Theorem 1.10]{KupperSchachermayer2009} and the observation made at the beginning of this section. Instead of considering the same $\alpha$ within each iteration, we propose here to make it dependent of the date $t \in \mathbb{T}$ of valuation.
+\end{remark}
+
+\begin{remark}\label{rem:ivar}
+    If we set $\alpha_{1} = 99.5 ~\%$, then this time consistent dynamic risk measure is consistent with the Solvency II regulatory framework, in the sense that in the year before the maturity, which is the first iteration in the previous definition, this measure coincides with the Solvency II method.
+\end{remark}
+
+\subsection{Composition of TVaR's}
+\label{chap:composition:composition:tvar}
+%##############################################################################%
+
+We can also consider the case of the iterated TVaR measure, which will give us a coherent and time consistent risk measure. We recall the definition of the conditional TVaR measure (see~\cite{FoellmerSchied2011}). In order to motivate this definition, we first consider the static setting presented in Section~\ref{chap:static_approach:risk_measures} and define the expected shortfall function. This function is not a (static) risk measure as defined in Definition~\ref{def:static_risk_measure} since it does not satisfy the cash invariance property.
+
+\begin{definition}\label{def:es}
+    The \emph{expected shortfall}\index{expected shortfall} (ES) of $X \in \textnormal{L}^1$ at level $\alpha \in (0,1)$ is given by
+    \[
+        \ES^{\alpha}(X) = \mathbb{E} \left[ {\left(X \cdot R^{-1} + \VaR^{\alpha}(X)\right)}_{-} \right]~.
+    \]
+\end{definition}
+
+From~\cite[Lemma~4.51 and Corollary~4.54]{FoellmerSchied2011} or~\cite{DhaeneVanduffelGoovaertsKaasTangVyncke2006}, we have the following theorem which relates the VaR (Definition~\ref{def:var}), TVaR (Definition~\ref{def:tvar}) and ES functions.
+
+\begin{theorem}\label{thm:tvar}
+    For $X \in \textnormal{L}^1$ and $\alpha \in (0,1)$,
+    \begin{align}\label{eq:tvar_es}
+        \TVaR^{\alpha}(X) = \VaR^{\alpha}(X) + \frac{1}{1 - \alpha}\ES^{\alpha}(X)~.
+    \end{align}
+\end{theorem}
+
+We now extend the TVaR to the dynamic setting. We first define the conditional TVaR by conditioning equation~\eqref{eq:tvar_es} on the information $\mathscr{F}_t$ available at time $t \in \mathbb{T}$, which is the representation result~\cite[Proposition~11.9]{FoellmerSchied2011}.
+
+\begin{definition}\label{def:cond_tvar}
+    The \emph{conditional tail value at risk}\index{tail value at risk!conditional} (conditional TVaR) at time $t$ of $X \in \textnormal{L}_T^1$ at level $\alpha \in (0,1)$ is given by
+    \[
+        \TVaR_t^{\alpha}(X) = \VaR_t^{\alpha}(X) + \frac{1}{1 - \alpha}\mathbb{E} \left[\left. {\left(X \cdot R^{-1}_t + \VaR_t^{\alpha}(X)\right)}_{-} \right\vert \mathscr{F}_t \right]~.
+    \]
+\end{definition}
+
+We then define the dynamic version by considering the sequence of conditional TVaR's. We call this measure the recalculated TVaR, which is not time consistent (\cite[Example 11.13]{FoellmerSchied2011}).
+
+\begin{definition}\label{def:rec_tvar}
+    The \emph{recalculated tail value at risk}\index{tail value at risk!recalculated} (recalculated TVaR) measure on $\textnormal{L}_T^1$ is defined by the sequence ${\left( \TVaR_{t}^{\alpha_t} \right)}_{t \in \mathbb{T}}$, with $\alpha_t \in (0,1)$, for $t \in \mathbb{T}$.
+\end{definition}
+
+Again we consider Corollary~\ref{cor:iterated} in order to construct a time consistent version.
+
+\begin{definition}\label{def:itvar}
+    Let $\balpha \in {(0,1)}^T$. The \emph{iterated TVaR}\index{tail value at risk!iterated} (ITVaR) measure on $\textnormal{L}_T^1$ is given by, for $X \in \textnormal{L}_T^1$,
+    \begin{align*}
+        \ITVaR_{T-1}^{\balpha} (X) = \TVaR_{T-1}^{\alpha_{1}} (X)~,
+    \end{align*}
+    and
+    \begin{align*}
+        \ITVaR_{t}^{\balpha} (X) = \TVaR_{t}^{\alpha_{T-t}} \left( - \ITVaR_{t + 1}^{\balpha} (X) R_{t + 1} \right)~,
+    \end{align*}
+    for $t \in \mathbb{T}$, $t \neq T - 1$.
+\end{definition}
+
+\begin{remark}
+    Following remark~\ref{rem:ivar}, if we set $\alpha_{1} = 99 ~\%$, then this time consistent dynamic risk measure is also consistent with the Swiss Solvency Test.
+\end{remark}
+
+\subsection{Composition with conditional expectations}
+\label{chap:composition:composition:expect}
+%##############################################################################%
+
+In this section we define a time consistent dynamic measure as a composition of either a conditional VaR measure or a conditional TVaR measure, and conditional expectations. We start by giving the definition of a conditional expectation measure.
+
+\begin{definition}
+    Let $t \in \mathbb{T}$. The conditional expectation measure\index{conditional expectation measure} on $\textnormal{L}_T^1$ is defined by,
+    \begin{align*}
+        \E_{t} (X) = \mathbb{E} \left[ \left. - X R_t^{-1} \right\vert \mathscr{F}_t \right]~,
+    \end{align*}
+    for $X \in \textnormal{L}_T^1$.
+\end{definition}
+
+We now give the definition of a composition of a conditional VaR measure and conditional expectation measures. We construct it by means of Corollary~\ref{cor:iterated} and we call it the expected VaR measure. With the first iteration, we consider a usual conditional VaR measure, then through the following steps we consider its expected value.
+
+\begin{definition}\label{def:evar}
+    Let $\alpha \in (0,1)$. The expected VaR measure\index{expected VaR measure} (EVaR) on $\textnormal{L}_T^1$ with the confidence level $\alpha$, is given by the following dynamic programming,
+    \begin{align*}
+        \EVaR_{T-1}^{\alpha} (X) = \VaR_{T-1}^{\alpha} (X)~,
+    \end{align*}
+    and
+    \begin{align*}
+        \EVaR_{t}^{\alpha} (X) = \E_{t} \left( - \EVaR_{t + 1}^{\alpha} (X) R_{t + 1} \right)~,
+    \end{align*}
+    for $t \in \mathbb{T}$, $t \neq T - 1$ and $X \in \textnormal{L}_T^1$.
+\end{definition}
+
+\begin{remark}
+    Again following Remark~\ref{rem:ivar}, if we set $\alpha = 99.5~\%$, this time consistent dynamic risk measure is consistent with the Solvency II regulatory framework. The first iteration is the same as with the IVaR measure. However, the difference between the IVaR and EVaR measures is in the following steps, where we consider now the conditional expected measure.
+\end{remark}
+
+We also consider the expected TVaR measure.
+
+\begin{definition}\label{def:etvar}
+    Let $\alpha \in (0,1)$. The expected TVaR measure\index{expected TVaR measure} (ETVaR) on $\textnormal{L}_T^1$ with the confidence level $\alpha$, is given by the following dynamic programming,
+    \begin{align*}
+        \ETVaR_{T-1}^{\alpha} (X) = \TVaR_{T-1}^{\alpha} (X)~,
+    \end{align*}
+    and
+    \begin{align*}
+        \ETVaR_{t}^{\alpha} (X) = \E_{t} \left( - \ETVaR_{t + 1}^{\alpha} (X) R_{t + 1} \right)~,
+    \end{align*}
+    for $t \in \mathbb{T}$, $t \neq T - 1$ and $X \in \textnormal{L}_T^1$.
+\end{definition}
+
+We see that this definition is a particular case of Definition~\ref{def:itvar}. If we consider the vector $\balpha \in {(0,1)}^T$ in Definition~\ref{def:itvar} with
+\begin{equation*}
+    \alpha_i =
+      \begin{cases}
+            \alpha & \text{ if } i = 1 \\
+            0 & \text{ if } i > 1
+      \end{cases}~,
+\end{equation*}
+then we get back Definition~\ref{def:etvar}.
+
+\begin{remark}
+    We emphasize that the order considered in Definitions~\ref{def:evar} and~\ref{def:etvar} is important. In the \emph{first} step we consider the conditional VaR or TVaR measure, and then we use the conditional expectation for the subsequent steps. This means that for the last year of the product, or equivalently, when the time to maturity is equal to one, we get back the classic VaR or TVaR.
+
+    However, if we chose the conditional expectation from the first step until the second to last, and used the VaR or TVaR for the \emph{last} iteration, then we get a completely different time consistent measure. For the last year of the product, the capital would be given by the conditional expectation only, and not anymore by a VaR or TVaR. This is due to the fact that each year, when we recompute the solvency capital, we only remove the last iteration of the previous computation, and not the first one. Nevertheless, at time 0---when considering the dynamic risk measure for the first time at the inception of the product---we would get the same solvency capital under the model presented in Section~\ref{chap:composition:application}, because we do not consider the interest rate or longevity risks.
+\end{remark}
+
+\section{Application}
+\label{chap:composition:application}
+%##############################################################################%
+
+In Section~\ref{chap:composition:application:liabilities} we set the pension liability of the life insurer or pension fund. We define its assets in Section~\ref{chap:composition:application:assets}, its final net worth in Section~\ref{chap:composition:application:net_value} and consider its solvency capital in Section~\ref{chap:composition:application:capital}. Finally we give a numerical illustration in Section~\ref{chap:composition:application:illustration}.
+
+\subsection{Liabilities}
+\label{chap:composition:application:liabilities}
+%##############################################################################%
+
+We consider a life insurer or pension fund which offers a fixed guaranteed rate $ r_G \in \mathbb{R} $ over a time horizon $ T \in \mathbb{N} $. We assume that the company is fully hedged against the mortality and underwriting risks. Then the liability at maturity is given by
+\[
+    L_T = \pi_0 e^{r_G T}~,
+\]
+where $\pi_0 \in \mathbb{R}$ is the initial unique contribution paid for the affiliate.
+
+\begin{remark}
+    This corresponds to a Defined Contribution (DC) pension plan. However we could have considered a defined benefit (DB) plan as well. Results in Propositions~\ref{prop:iterated_capital},~\ref{prop:expect_capital} and~\ref{prop:recal_capital} are sufficiently general to allow easy adaptations when liabilities and interest rate are deterministic.
+\end{remark}
+
+\subsection{Assets}
+\label{chap:composition:application:assets}
+%##############################################################################%
+
+We assume a financial market modeled by a Black-Scholes-Merton model (\cite{BlackScholes1973} and~\cite{Merton1973}) with $ r \in \mathbb{R}$ the constant risk free interest rate, a bank account\index{bank account} and a stock. The contribution $\pi_0$ is invested in a portfolio $A$ over the period $ [ 0, T ] $ made up of these assets and which follows a constant allocation strategy\index{constant allocation strategy}, i.e.\@ its stochastic differential equation (EDS) is given by, for $t \in [0,T]$,
+\[
+    \diff A_t = \left( \theta \mu + ( 1 - \theta ) r \right) A_t \diff t + \theta \sigma A_t \diff W_t~,
+\]
+where $ \theta \in [0, 1] $ is the deterministic proportion of the portfolio invested in the stock, $W$ is a standard Brownian motion, $A_0 = \pi_0$, $\mu, \sigma \in \mathbb{R}$ and $\sigma > 0$. So at any time $t \in [0,T]$, a proportion $\theta$ of the portfolio $A_t$ is invested in the stock and a proportion $1-\theta$ is invested in the bank account. We then have
+\begin{align}\label{eq:assets}
+    A_t = \pi_0 \exp \left[ \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2 \sigma^2}{2}\right) t + \theta \sigma W_t \right]~,
+\end{align}
+for all $t \in [0,T]$.
+
+As the term-structure is flat and known with certainty, the price at time $t \in [0,T]$ of a zero-coupon bond\index{zero-coupon bond} paying one unit of currency at maturity $s \in [0,T]$, $t \leq s$, is given by
+\[
+    P(t,s) = e^{-r(s-t)}~.
+\]
+
+\subsection{Net value}
+\label{chap:composition:application:net_value}
+%##############################################################################%
+
+The \emph{net value}\index{net value} (at maturity $T$) of the pension liability is simply given by the difference between its final assets and liabilities, i.e.\@ is given by the r.v.
+\[
+    N_T = A_T - L_T~.
+\]
+For $\omega \in \Omega$, the company faces a loss at maturity under scenario $\omega$ if
+\[
+    N_T (\omega) < 0~,
+\]
+otherwise, it is solvent.
+
+\subsection{Solvency capital}
+\label{chap:composition:application:capital}
+%##############################################################################%
+
+We define the \emph{solvency capital}\index{solvency capital} as the amount the company has to put aside, in addition to the initial value of its portfolio, in order to be solvent at maturity according to a particular measure. This amount at time $t \in \mathbb{T}$ is invested in a product $R_t$ over the period $[t,T]$. We consider here
+\[
+    R_t = \frac{1}{P(t,T)}~,
+\]
+which means that the solvency capital at time $t$ is invested in a zero-coupon bond between dates $t$ and $T$. This choice for the reference instrument can be considered as prudent. For instance we could have decided to invest the solvency capital in the portfolio of assets, i.e.\@
+\[
+    R_t = \frac{A_T}{A_t}~,
+\]
+which is clearly more risky.
+
+The solvency capital given by the iterated VaR and TVaR measures (Definitions~\ref{def:ivar} and~\ref{def:itvar}) are computed as follows.
+
+\begin{proposition}\label{prop:iterated_capital}
+    Let $\balpha \in {(0,1)}^T$. We compute that
+    \begin{multline}\label{eq:ivar}
+        \IVaR_{t}^{\balpha} (N_T) = L_T P(t,T) - P(t,T) A_{t} \\
+        \times \exp \left[  \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2\sigma^2}{2} \right) (T-t) + \theta \sigma  \sum_{i = 1}^{T-t}  \Phi^{-1} \left( 1 - \alpha_i \right) \right]~,
+    \end{multline}
+    and
+    \begin{multline*}
+        \ITVaR_{t}^{\balpha} (N_T) = L_T P(t,T) - P(t,T) A_{t} \\
+        \times \exp \left[  \left( \theta \mu + ( 1 - \theta ) r \right) (T-t) \right] \prod_{i = 1}^{T-t} \left[ \frac{\Phi \left( \Phi^{-1} \left( 1 - \alpha_i \right) - \theta \sigma \right)}{1 - \alpha_i}\right]~,
+    \end{multline*}
+    for $t \in \mathbb{T}$.
+\end{proposition}
+
+\begin{proof}
+    See Section~\ref{chap:composition:appendix}.
+\end{proof}
+
+We also consider the solvency capital given by the expected VaR and TVaR measures (Definitions~\ref{def:evar} and~\ref{def:etvar}).
+
+\begin{proposition}\label{prop:expect_capital}
+    Let $\alpha \in (0,1)$. We compute that
+    \begin{multline*}
+        \EVaR_{t}^{\alpha} (N_T) = L_T P(t,T) - P(t,T) A_{t} \\
+        \times \exp \left[  \left( \theta \mu + ( 1 - \theta ) r \right) (T-t) - \frac{\theta^2\sigma^2}{2} + \theta \sigma  \Phi^{-1} \left( 1 - \alpha \right) \right]~,
+    \end{multline*}
+    and
+    \begin{multline*}
+        \ETVaR_{t}^{\alpha} (N_T) = L_T P(t,T) - P(t,T) A_{t} \\
+        \times \exp \left[  \left( \theta \mu + ( 1 - \theta ) r \right) (T-t) \right] \frac{\Phi \left( \Phi^{-1} \left( 1 - \alpha \right) - \theta \sigma \right)}{1 - \alpha}~,
+    \end{multline*}
+    for $t \in \mathbb{T}$.
+\end{proposition}
+
+\begin{proof}
+    Similar to the proof of Proposition~\ref{prop:iterated_capital}.
+\end{proof}
+
+If we compare Propositions~\ref{prop:iterated_capital} and~\ref{prop:expect_capital}, we see that the iterated VaR (resp. TVaR) considers a sequence of bad events, while the expected VaR (resp. TVaR) only considers one bad event affecting the last year of the product (the first iteration). The expected VaR (resp. TVaR) incorporates a security margin in the first iteration, for the last year of the product. However, the iterated VaR (resp. TVaR) can incorporate a security margin in each iteration, according to confidence level considered at each step. For instance, we could consider a linearly decreasing margin when the number of iterations increases (see examples below). We could then consider the expected VaR or TVaR as a lower bound for the solvency capital.
+
+Finally we compare these solvency capital with those obtained by means of the recalculated risk measures.
+
+\begin{proposition}\label{prop:recal_capital}
+    Let $\alpha \in (0,1)$. We compute that
+    \begin{multline*}
+        \VaR_{0}^{\alpha} (N_T) = L_T P(0,T) - P(0,T) A_{0} \\
+        \times \exp \left[ \left( \theta \mu + ( 1 - \theta ) r - \frac{\theta^2\sigma^2}{2} \right) T + \theta \sigma \sqrt{T} \Phi^{-1} \left( 1 - \alpha \right) \right]~,
+    \end{multline*}
+    and
+    \begin{multline*}
+        \TVaR_{0}^{\alpha} (N_T) = L_T P(0,T) - P(0,T) A_{0} \\
+        \times \exp \left[ \left( \theta \mu + ( 1 - \theta ) r \right) T \right] \frac{\Phi \left( \Phi^{-1} \left( 1 - \alpha \right) - \theta \sigma \sqrt{T} \right)}{1 - \alpha }~.
+    \end{multline*}
+\end{proposition}
+
+\begin{proof}
+    We only consider on step in the proof of Proposition~\ref{prop:iterated_capital}.
+\end{proof}
+
+\subsection{Numerical illustration}
+\label{chap:composition:application:illustration}
+%##############################################################################%
+
+In this section we consider different values for $\balpha \in {(0,1)}^T$ and $\alpha \in (0,1)$ in order to compute the solvency capital. We only compare the initial values of the solvency capital, i.e.\@ $t = 0$.
+
+We assume that $T \in \{ 1, \dots, 45 \}$, $\theta = 40~\%$ so that $40~\%$ of the portfolio is invested in the stock, that the guaranteed interest rate is equal to the risk free rate, i.e.\@ $r_G = r$ and that $\pi_0 = 1000\ \text{\euro}$. Concerning the financial market, the stock has been calibrated on daily log returns of the Belgian BEL20 index from 2 April 1991 to 31 December 2013 by means of the Maximum Likelihood Estimation (MLE) method (see Table~\ref{tab:gbm_3}). We also set the constant interest rate to $1.5~\%$.
+
+\begin{table}[t]
+    \centering
+    \caption{Parameters of the GBM obtained by the MLE method with the corresponding standard errors between brackets.}\label{tab:gbm_3}
+    \begin{tabular}{cc}
+        \toprule
+        $\mu$ & $\sigma$ \\
+        \midrule
+        $0.05564$ ($0.03827$) & $0.18415$ ($0.00172$) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In order to be consistent with either a Solvency II or a Swiss Solvency Test approach, we will consider
+\[
+    \alpha^{\textnormal{(SII)}} = 0.995~,
+\]
+when working with VaR measures and
+\[
+    \alpha^{\textnormal{(SST)}} = 0.99~,
+\]
+for TVaR measures.
+
+We first define the confidence levels in the case of the recalculated measures of Proposition~\ref{prop:recal_capital}. We follow the maturity approach as introduced in~\cite{Devolder2011} and Section~\ref{chap:static_approach:maturity}, and set
+\[
+    \alpha^{1} = {\left(\alpha^{\textnormal{(SII)}}\right)}^T~,
+\]
+and
+\[
+    \alpha^{2} = {\left(\alpha^{\textnormal{(SST)}}\right)}^T~.
+\]
+
+We also consider four definitions for the vector $\balpha \in {(0,1)}^T$ for the VaR and TVaR cases. We write for the $j$\textsuperscript{th} definition, $ 1 \leq j \leq 4$,
+\[
+    \balpha^{\textnormal{(SII)}, j} = {\left( \alpha_i^{\textnormal{(SII)}, j} \right)}_{1 \leq i \leq T}~,
+\]
+when dealing with VaR measures and
+\[
+    \balpha^{\textnormal{(SST)}, j} = {\left( \alpha_i^{\textnormal{(SST)}, j} \right)}_{1 \leq i \leq T}~,
+\]
+for TVaR measures.
+
+The first one is the constant case which is also studied in Chapter~\ref{chap:iterated_measures},
+\[
+    \alpha_i^{\textnormal{(SII)}, 1} = \alpha^{\textnormal{(SII)}}~,
+\]
+and
+\[
+    \alpha_i^{\textnormal{(SST)}, 1} = \alpha^{\textnormal{(SST)}}~,
+\]
+for $1 \leq i \leq T$.
+
+For the three others definitions, we consider an integer $K > 0 $. We see this parameter as the maturity after which we consider that a product is a long-term product. In particular, we will consider $K \in \{5, 8, 10\}$.
+
+The second definition follows a linear increase when the time to maturity is decreasing, i.e.\@ when $i$ decreases,
+\begin{equation*}
+    \alpha_i^{\textnormal{(SII)}, 2} =
+      \begin{cases}
+            \alpha^{\textnormal{(SII)}} - \frac{\alpha^{\textnormal{(SII)}} - 0.5}{K-1} (i - 1) & \text{ if } i < K \\
+            0.5 & \text{ if } i \geq K
+      \end{cases}~,
+\end{equation*}
+and
+\begin{equation*}
+    \alpha_i^{\textnormal{(SST)}, 2} =
+      \begin{cases}
+            \alpha^{\textnormal{(SST)}} - \frac{\alpha^{\textnormal{(SST)}} - 1}{K-1} (i - 1) & \text{ if } i < K \\
+            0 & \text{ if } i \geq K
+      \end{cases}~,
+\end{equation*}
+for $ 1 \leq i \leq T$. We see that the confidence parameter decreases linearly towards either 50~\% or 0~\% within $K$ years, and afterwards stays constant. We chose 50~\% for the measures based on the VaR in order to obtain either the mean of the solvency capital if its distribution is symmetric or its median if not. With 0~\% for the measures based on the TVaR, we obtain directly the mean of the solvency capital. These choices are linked with the EVaR and ETVaR measures where the decrease is instantaneous ($K = 1$). In other words, for a time to maturity greater than $K$ years, the parameter stays constant while it starts increasing towards either 99.5~\% or 99~\% when the time to maturity decreases.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics{\dir/alpha.tikz}
+    \caption{Illustration of $\balpha^{\textnormal{(SII)}, 1}$ (solid line), $\balpha^{\textnormal{(SII)}, 2}$ (dashed line), $\balpha^{\textnormal{(SII)}, 3}$ (dotted line) and $\balpha^{\textnormal{(SII)}, 4}$ (dot-dashed line), for $T = 45$ and $ K = 8 $.}\label{fig:alpha}
+\end{figure}
+
+Now instead of considering a linear increase in terms of time to maturity, we could consider a square or an exponential increase, which is the aim of the two others definitions. We then have, for the square increase,
+\begin{equation*}
+    \alpha_i^{\textnormal{(SII)}, 3} =
+      \begin{cases}
+            1 - \frac{0.5 - \alpha^{\textnormal{(SII)}}}{{(K-1)}^2} \left( i^2 - 2 K i + K^2 + 0.5 \frac{{(K-1)}^2}{0.5 - \alpha^{\textnormal{(SII)}}} \right) & \text{ if } i < K \\
+            0.5 & \text{ if } i \geq K
+      \end{cases}~,
+\end{equation*}
+\begin{equation*}
+    \alpha_i^{\textnormal{(SST)}, 3} =
+      \begin{cases}
+          1 + \frac{\alpha^{\textnormal{(SST)}}}{{(K-1)}^2} \left( i^2 - 2 K i + K^2 - 100 ~\% \frac{{(K-1)}^2}{\alpha^{\textnormal{(SST)}}} \right) & \text{ if } i < K \\
+          0 & \text{ if } i \geq K
+      \end{cases}~,
+\end{equation*}
+and for the exponential increase,
+\begin{equation*}
+    \alpha_i^{\textnormal{(SII)}, 4} =
+      \begin{cases}
+          0.5 + \left(\alpha^{\textnormal{(SII)} - 0.5}\right) {\left(\frac{0.5 - s^{\textnormal{(SII)}}}{\alpha^{\textnormal{(SII)}} - 0.5}\right)}^{\frac{i-1}{K-1}} & \text{ if } i < K \\
+          0.5 & \text{ if } i \geq K
+      \end{cases}~,
+\end{equation*}
+\begin{equation*}
+    \alpha_i^{\textnormal{(SST)}, 4} =
+      \begin{cases}
+          \alpha^{\textnormal{(SST)}} {\left(\frac{1 - s^{\textnormal{(SST)}}}{ \alpha^{\textnormal{(SST)}}}\right)}^{\frac{i-1}{K-1}} & \text{ if } i < K \\
+          0 \text{ if } i \geq K
+      \end{cases}~,
+\end{equation*}
+for $t \in \mathbb{T}$, where $0 < s^{\textnormal{(SII)}} < \alpha^{\textnormal{(SII)}}$ and $ 0 < s^{\textnormal{(SST)}} < \alpha^{\textnormal{(SST)}}$ are some adjustment parameter for the smoothness around $K$, typically $s^{\textnormal{(SII)}}$ close to $\alpha^{\textnormal{(SII)}}$ and $s^{\textnormal{(SST)}}$ close to $\alpha^{\textnormal{(SST)}}$. We give an illustration of these definitions in Figure~\ref{fig:alpha} for the SII case with $K = 8$ and $T = 45$.
+
+We now study the level of the initial solvency capital according to the previous definitions of the confidence vectors. In Figure~\ref{fig:sc_composition}, we consider the solvency capital at time $t = 0$ given by Propositions~\ref{prop:iterated_capital},~\ref{prop:expect_capital} and~\ref{prop:recal_capital}, for $ 1 \leq T \leq 45$ and $ K = 8 $. We only consider the positive part as explained in Chapter~\ref{chap:static_approach}. We observe that for the constant case, i.e.\@ $ \balpha^{\textnormal{(SII)}, 1} $ and $ \balpha^{\textnormal{(SST)}, 1} $, the level of the solvency capital significantly increases with the maturity of the product. As already mentioned, it has been observed in~\cite{DevolderLebegue2016a} and~\cite{HardyWirch2004}. The level of the solvency capital converges towards 100~\% of the initial value of the portfolio, i.e.\@ towards the present value of the liability which is here its supremum.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics{\dir/sc.tikz}
+    \caption{Illustration of solvency capital in proportion of the initial value of the portfolio, given by the iterated VaR measure with $\balpha^{\textnormal{(SII)}, 1}$ (grey solid line), $\balpha^{\textnormal{(SII)}, 2}$ (dashed line), $\balpha^{\textnormal{(SII)}, 3}$ (dotted line) and $\balpha^{\textnormal{(SII)}, 4}$ (dot-dashed line), given by the expected VaR with $\alpha^{\textnormal{(SST)}}$ (long-dashed line) and given by the recalculated VaR with $\alpha^1$ (black solid curve), for $ 1 \leq T \leq 45$ and $ K = 8 $.}\label{fig:sc_composition}
+\end{figure}
+
+However for the three others definitions of the confidence level, we remark that the solvency capital level increases for short maturities, while it decreases for long maturities. This decrease in the level is higher when the decrease of the confidence level increases too, as expected. For instance, the solvency capital under the exponential function $ \balpha^{\textnormal{(SII)}, 4} $ declines more quickly than the solvency capital under the square function $ \balpha^{\textnormal{(SII)}, 3} $. We also observe a similar increasing and decreasing shape with the recalculated VaR and TVaR measures. This shape is very similar to the one given by the maturity approach of Chapter~\ref{chap:static_approach}. However, the main advantage is that the measure that we consider now is time consistent.
+
+Concerning the EVaR measures, we see that we could consider it as lower bound for the solvency capital level. This solvency capital is simply the expectation of the solvency capital needed for the last year of the product. It is the best estimate of the capital needed for the last year and does not include any security margin, except for the last year.
+
+The difficulty we face now is the determination of a \emph{reasonable} or \emph{relevant} confidence level function. We could obtain any shape of the curve of the solvency capital with a particular choice of the confidence function. A way of solving this would be to consider an easy understandable function such as the linear increase, e.g.\@ starting $K$ years before the maturity, we increase the confidence level from a fixed amount each year towards a classic level such as the Solvency II or the Swiss Solvency Test levels.
+
+\section{Conclusion}
+%##############################################################################%
+
+In this chapter we presented different constructions of time consistent dynamic risk measures in order to determine the solvency capital of a life insurer or pension fund by taking into account the information disclosed through time. These dynamic risk measures are build such that they are coherent with the Solvency II or Swiss Solvency Test regulatory frameworks in the last year of the product.
+
+We saw that according to the choice of the conditional risk measures considered for the iteration scheme, and in particular, according to the choice of the confidence levels for each iteration, different shapes for the solvency capital can be obtained. Several confidence levels which seem convenient have been proposed in order to benefit from the long-term characteristic of these products.
+
+We also introduced a time consistent measure where the first iteration is a VaR or TVaR measure, and the subsequent iterations make use of the conditional expectation. This measure is a kind of best estimate of the capital needed for the last year of the product and is particularly intuitive and elegant.
+
+Finally an important step forward will be to consider the case of multiple cash flows and to include more risks, such as the interest rate and mortality risks.

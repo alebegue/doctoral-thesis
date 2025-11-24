@@ -1,0 +1,206 @@
+% Created by tikzDevice version 0.10.1 on 2016-04-22 15:49:53
+% !TEX encoding = UTF-8 Unicode
+\begin{tikzpicture}[x=1pt,y=1pt]
+\definecolor{fillColor}{RGB}{255,255,255}
+\path[use as bounding box,fill=fillColor,fill opacity=0.00] (0,0) rectangle (341.43,144.54);
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 52.69, 48.00) -- (299.69, 48.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 52.69, 48.00) -- ( 52.69, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (114.44, 48.00) -- (114.44, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (176.19, 48.00) -- (176.19, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (237.94, 48.00) -- (237.94, 42.00);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] (299.69, 48.00) -- (299.69, 42.00);
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 52.69, 26.40) {0};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (114.44, 26.40) {10};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (176.19, 26.40) {20};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (237.94, 26.40) {30};
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (299.69, 26.40) {40};
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 48.00) --
+	(341.43, 48.00) --
+	(341.43,144.54) --
+	( 48.00,144.54) --
+	( 48.00, 48.00);
+\end{scope}
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\node[text=drawColor,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (194.72,  2.40) {$T$};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at (  9.60, 96.27) {SC / $A_0$};
+\end{scope}
+\begin{scope}
+\path[clip] ( 48.00, 48.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.8pt,line join=round,line cap=round] ( 58.87, 60.27) --
+	( 65.04, 62.12) --
+	( 71.22, 63.12) --
+	( 77.39, 63.72) --
+	( 83.57, 64.08) --
+	( 89.74, 64.27) --
+	( 95.92, 64.34) --
+	(102.09, 64.32) --
+	(108.27, 64.22) --
+	(114.44, 64.06) --
+	(120.62, 63.85) --
+	(126.79, 63.59) --
+	(132.97, 63.30) --
+	(139.14, 62.97) --
+	(145.32, 62.61) --
+	(151.49, 62.22) --
+	(157.67, 61.81) --
+	(163.84, 61.37) --
+	(170.02, 60.91) --
+	(176.19, 60.43) --
+	(182.37, 59.93) --
+	(188.54, 59.41) --
+	(194.72, 58.88) --
+	(200.89, 58.32) --
+	(207.07, 57.75) --
+	(213.24, 57.17) --
+	(219.42, 56.57) --
+	(225.59, 55.95) --
+	(231.77, 55.32) --
+	(237.94, 54.68) --
+	(244.12, 54.02) --
+	(250.29, 53.35) --
+	(256.47, 52.66) --
+	(262.64, 51.96) --
+	(268.82, 51.58) --
+	(274.99, 51.58) --
+	(281.17, 51.58) --
+	(287.34, 51.58) --
+	(293.52, 51.58) --
+	(299.69, 51.58) --
+	(305.87, 51.58) --
+	(312.04, 51.58) --
+	(318.22, 51.58) --
+	(324.39, 51.58) --
+	(330.57, 51.58);
+
+\path[draw=drawColor,line width= 0.8pt,dash pattern=on 4pt off 4pt ,line join=round,line cap=round] ( 58.87, 60.27) --
+	( 65.04, 66.69) --
+	( 71.22, 72.77) --
+	( 77.39, 78.41) --
+	( 83.57, 83.60) --
+	( 89.74, 88.38) --
+	( 95.92, 92.77) --
+	(102.09, 96.80) --
+	(108.27,100.49) --
+	(114.44,103.88) --
+	(120.62,106.98) --
+	(126.79,109.83) --
+	(132.97,112.43) --
+	(139.14,114.82) --
+	(145.32,117.01) --
+	(151.49,119.02) --
+	(157.67,120.86) --
+	(163.84,122.55) --
+	(170.02,124.09) --
+	(176.19,125.50) --
+	(182.37,126.80) --
+	(188.54,127.99) --
+	(194.72,129.08) --
+	(200.89,130.07) --
+	(207.07,130.99) --
+	(213.24,131.82) --
+	(219.42,132.59) --
+	(225.59,133.29) --
+	(231.77,133.94) --
+	(237.94,134.53) --
+	(244.12,135.07) --
+	(250.29,135.56) --
+	(256.47,136.01) --
+	(262.64,136.43) --
+	(268.82,136.81) --
+	(274.99,137.16) --
+	(281.17,137.48) --
+	(287.34,137.77) --
+	(293.52,138.04) --
+	(299.69,138.28) --
+	(305.87,138.51) --
+	(312.04,138.71) --
+	(318.22,138.90) --
+	(324.39,139.08) --
+	(330.57,139.23);
+
+\path[draw=drawColor,line width= 0.8pt,dash pattern=on 1pt off 3pt ,line join=round,line cap=round] ( 58.87, 60.27) --
+	( 65.04, 62.81) --
+	( 71.22, 63.84) --
+	( 77.39, 64.37) --
+	( 83.57, 64.69) --
+	( 89.74, 64.91) --
+	( 95.92, 65.07) --
+	(102.09, 65.18) --
+	(108.27, 65.28) --
+	(114.44, 65.35) --
+	(120.62, 65.41) --
+	(126.79, 65.46) --
+	(132.97, 65.50) --
+	(139.14, 65.54) --
+	(145.32, 65.57) --
+	(151.49, 65.60) --
+	(157.67, 65.62) --
+	(163.84, 65.64) --
+	(170.02, 65.66) --
+	(176.19, 65.68) --
+	(182.37, 65.70) --
+	(188.54, 65.71) --
+	(194.72, 65.72) --
+	(200.89, 65.74) --
+	(207.07, 65.75) --
+	(213.24, 65.76) --
+	(219.42, 65.77) --
+	(225.59, 65.78) --
+	(231.77, 65.78) --
+	(237.94, 65.79) --
+	(244.12, 65.80) --
+	(250.29, 65.81) --
+	(256.47, 65.81) --
+	(262.64, 65.82) --
+	(268.82, 65.82) --
+	(274.99, 65.83) --
+	(281.17, 65.83) --
+	(287.34, 65.84) --
+	(293.52, 65.84) --
+	(299.69, 65.85) --
+	(305.87, 65.85) --
+	(312.04, 65.86) --
+	(318.22, 65.86) --
+	(324.39, 65.86) --
+	(330.57, 65.87);
+\end{scope}
+\begin{scope}
+\path[clip] (  0.00,  0.00) rectangle (341.43,144.54);
+\definecolor{drawColor}{RGB}{0,0,0}
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 51.58) -- ( 48.00,140.96);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 51.58) -- ( 42.00, 51.58);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00, 96.27) -- ( 42.00, 96.27);
+
+\path[draw=drawColor,line width= 0.4pt,line join=round,line cap=round] ( 48.00,140.96) -- ( 42.00,140.96);
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60, 51.58) {0};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60, 96.27) {0.5};
+
+\node[text=drawColor,rotate= 90.00,anchor=base,inner sep=0pt, outer sep=0pt, scale=  1.00] at ( 33.60,140.96) {1};
+\end{scope}
+\end{tikzpicture}

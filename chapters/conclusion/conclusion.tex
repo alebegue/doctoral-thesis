@@ -1,0 +1,99 @@
+% !TEX root = ../../main.tex
+\chapter*{Conclusion and perspectives}
+\markboth{Conclusion and perspectives}{Conclusion and perspectives}
+\addcontentsline{toc}{chapter}{Conclusion and perspectives}
+\label{chap:conclusion}
+%##############################################################################%
+
+In this dissertation, we have considered different methods in order to determine the solvency capital of an elementary life insurance product with one single cash flow at maturity. We focused on the equity risk which was modeled by means of a classic Brownian motion. We have observed that this problem is not straightforward.
+
+We saw in Chapter~\ref{chap:static_approach} that the one-year approach introduced by the European regulatory framework, Solvency II, is not adapted for long-term products. We also showed that the maturity approach erroneously stems from a quite strong assumption of independence. We made some excursions by also considering the interest rate and longevity risks, and by studying the impact of a non-Gaussian equity risk through a regime-switching model. These generalizations did not modify our conclusions.
+
+These observations forced us to consider another approach. We focused on time consistent dynamic risk measures in Chapter~\ref{chap:iterated_measures}. However, we observed that such measures could lead to overwhelming solvency capital if we consider a simple iteration of common measures in the construction of the measure, since this capital could converge towards the present value of the liability, under specific conditions.
+
+This led us to Chapter~\ref{chap:composition} in which we introduced two types of construction. The first method can incorporate a security margin in each iteration, according to confidence level considered at each step, and then makes use of a vector of confidence levels. However, the second approach only incorporates a security margin in the first iteration, for the last year of the product, and then requires one confidence level, which could be chosen according to existing regulatory frameworks. The latter approach is a kind of best estimate of the capital needed for the last year of the product and is particularly intuitive and elegant. These measures have several advantages:
+
+\begin{itemize}
+    \item they are \emph{time consistent};
+    \item they can be \emph{coherent} with existing regulatory frameworks;
+    \item and they include the \emph{time horizon} of the product.
+\end{itemize}
+
+\section*{Liabilities}
+%##############################################################################%
+
+For future researches, several extensions should be considered in order to study the time consistent dynamic risk measures we have introduced. A first extension from a liabilities viewpoint is to consider the case of multiple cash flows. This extension would enable to extend this study to a broader variety of life insurance products, such as the important class of annuities.
+
+Another valuable extension is to include the longevity risk. The impact of this risk could be particularly important, especially for annuities. This would also allow us to consider an investment of the solvency capital in zero-coupon longevity bonds.
+
+\section*{Assets}
+%##############################################################################%
+
+Concerning the assets, two extensions should be considered. The first extension would be to consider various models for the equity risk, such as Lévy processes, jump processes or regime-switching models.
+
+The second extension concerns the inclusion of the interest rate and default risks. This inclusion would enable the construction of a more representative portfolio of assets, by considering governments and corporate bonds.
+
+%The aim of this chapter is to briefly state the following steps for pursuing the research.
+
+%The first step should be to consider the extension to the setting of multiple cash-flows.
+
+% We gather here the four main ideas for extending the time consistent risk measures presented in Chapter~\ref{chap:composition} to various products in future researches.% In Section~\ref{chap:perspectives:multiple}, we consider the extension to multiple cash-flows. The inclusion of the longevity risk is considered in Section~\ref{chap:perspectives:longevity}. These two extensions allows us to consider the case of annuities in Section~\ref{chap:perspectives:annuities}. Finally, the last section concerns the link with backward stochastic differential equations (Section~\ref{chap:perspectives:bsde}).
+
+% \section*{Multiple cash-flows}
+% %##############################################################################%
+
+% We fix a positive integer $T > 0$ and
+% \[
+%     \mathbb{T} = \{0, 1, \dots, T - 1 \} ~,
+% \]
+% which corresponds to $ n = T$ and $t_i = i$, for $i \in \{0, 1, \dots , T - 1\}$ in Section~\ref{chap:iterated_measures:dynamic}. This is the setting considered in Chapter~\ref{chap:composition} and corresponds to a yearly basis for the computation of the solvency capital by means of iterated measures as introduced in Chapter~\ref{chap:iterated_measures}. We recall that, for $t \in \mathbb{T} \cup \{T\}$, we define
+% \[
+%     \textnormal{L}_t^1 = \textnormal{L}^1(\Omega, \mathscr{F}_t, \mathbb{P})
+% \]
+% as the subspace of $\textnormal{L}^1(\Omega, \mathscr{F}, \mathbb{P})$ of $\mathscr{F}_t$-measurable r.v.'s, and we identify $\textnormal{L}_0^1$ with the set of all real numbers $\mathbb{R}$. %We also fix a sequence ${\left(R_t\right)}_{t \in \mathbb{T}}$ of reference instruments and define $R_T = 1$.
+%
+% We now consider a vector
+% \[
+%     \left( X_1, \dots, X_T \right) \in \textnormal{L}_1^1 \times \cdots \times \textnormal{L}_T^1~,
+% \]
+% with $X_t \in \textnormal{L}_t^1$ a financial amount at time $t$ which is $\mathscr{F}_t$-measurable, for $t \in \{ 1, \dots, T \}$.
+%
+% Until now, we have only considered the case in which $X_T$ is the net value at maturity, $X_T = A_T - L_T$, without any intermediate $X_t$ for $t \in \{ 1 , \dots , T - 1 \}$, except in Section~\ref{chap:static_approach:ruin_theory_approach:solvency_capital} of Chapter~\ref{chap:static_approach} with static risk measures.
+%
+% For instance, let
+% \[
+%     X_t = A_t - L_t
+% \]
+% be the difference between the market values of the assets and liabilities at time $t \in \{ 1, \dots, T \}$. We emphasize that if
+% \[
+%     X_t(\omega) = A_t(\omega) - L_t(\omega) > 0~,
+% \]
+% under scenario $\omega \in \Omega$, it does not mean that the amount $X_t(\omega) > 0$ could be used as a solvency capital for $X_{t+ 1}, \dots, X_T$. This is due to the fact that ${(A_t)}_{t \in \mathbb{T} \cup \{ T \} }$ is the evolution of the market price of the portfolio of assets which covers the evolution of the liabilities ${(L_t)}_{t \in \mathbb{T} \cup \{ T \} }$.
+%
+% The problem is now to determine a function
+% \[
+%     \rho_t~:~\textnormal{L}_1^1 \times \cdots \times \textnormal{L}_T^1 \longrightarrow \textnormal{L}_t^1
+% \]
+% such that some properties are satisfied, such as an equivalent formulation of time consistency for discrete time processes. Some approaches for discrete time processes are considered in~\cite{EiseleArtzner2011} and~\cite{CheriditoKupper2011}, and could be considered for the generalization of the measures presented in Chapter~\ref{chap:composition}.
+%
+% A possible way to compute the solvency capital could be to consider each $X_t$ individually. Since we have $T$ financial amounts $X_t$, we could consider $T$ time consistent risk measures
+% % \[
+% %     \rho^{(i)} = {\left( \rho_t^{(i)}\right)}_{t \in \{ 0, \dots, i \} }~,
+% % \]
+% % where
+% % \begin{example}
+% %     Let $T = 2$.
+% % \end{example}
+%
+% \section*{Longevity risk}
+% %##############################################################################%
+%
+% A second extension is to consider the inclusion of the longevity risk in our models and then to compute the solvency capital with the time consistent risk measures we have introduced in Chapter~\ref{chap:composition}. This would show us the impact that this risk would have on these time consistent measures for long-term products.
+%
+% Following Chapter~\ref{chap:static_approach}, we could also consider zero-coupon bonds as reference instruments. This approach could lead to simplification in the computation of the capital, as in Section~\ref{chap:static_approach:market_and_longevity_risks:solvency_capital_longevity}, depending on the choice of the model for the force of mortality.
+%
+% \section*{Annuities}
+% %##############################################################################%
+%
+% \section*{Backward stochastic differential equations}
+% %##############################################################################%
